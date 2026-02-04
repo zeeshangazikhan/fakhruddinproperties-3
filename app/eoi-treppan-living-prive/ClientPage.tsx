@@ -9,7 +9,6 @@ import { Amenities } from "@/components/treppan-living-prive/amenities"
 import { FloorPlans } from "@/components/treppan-living-prive/floor-plans"
 import { Location } from "@/components/treppan-living-prive/location"
 import { ContactForm } from "@/components/treppan-living-prive/contact-form"
-import StickyFooter from "@/components/treppan-living-prive/sticky-footer"
 import {
   HeroContent,
   OverviewContent,
@@ -100,7 +99,6 @@ export default function EoiTreppanClient() {
       <div id="eoi-form">
         <EOIForm content={eoiContent} />
       </div>
-      <StickyFooter />
     </main>
   )
 }
