@@ -41,16 +41,34 @@ export function Hero({ isGlobalPage, isEOIPage, content }: HeroProps) {
 
   return (
     <section className="relative flex items-center justify-center overflow-hidden py-20 md:py-20 lg:py-0 lg:h-screen">
-      <div
-        className="absolute inset-0 bg-cover bg-[position:25%_center] md:bg-center transition-transform duration-12000 ease-out scale-110"
-        style={{
-          backgroundImage: isEOIPage ? "url('/treppan-living-prive-images/treppan-living-prive-hero.webp')" : "url('/aminities-1.webp')",
-          transform: isVisible ? "scale(1)" : "scale(1.2)",
-        }}
-      >
-        <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/40 to-black/60" />
-        <div className="absolute inset-0 bg-[#1a1a1a]/20" />
-      </div>
+      {/* Background: use video for Treppan Living Privé page, fallback to images for others/EOI */}
+      {(!isEOIPage) ? (
+        <div className="absolute inset-0 overflow-hidden transition-transform duration-12000 ease-out scale-110" style={{ transform: isVisible ? "scale(1)" : "scale(1.2)" }}>
+          <video
+            className="absolute inset-0 w-full h-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden
+          >
+            <source src="/video/Treppan%20Living%20Priv%C3%A9%20-%20Fakhruddin%20Properties.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/40 to-black/60" />
+          <div className="absolute inset-0 bg-[#1a1a1a]/20" />
+        </div>
+      ) : (
+        <div
+          className="absolute inset-0 bg-cover bg-[position:25%_center] md:bg-center transition-transform duration-12000 ease-out scale-110"
+          style={{
+            backgroundImage: "url('/treppan-living-prive-images/treppan-living-prive-hero.webp')",
+            transform: isVisible ? "scale(1)" : "scale(1.2)",
+          }}
+        >
+          <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/40 to-black/60" />
+          <div className="absolute inset-0 bg-[#1a1a1a]/20" />
+        </div>
+      )}
 
       <div className="absolute top-20 right-20 w-64 h-64 bg-[#DAAA97]/10 rounded-lg blur-3xl animate-float" />
       <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#334058]/10 rounded-lg blur-3xl animate-float-delayed" />

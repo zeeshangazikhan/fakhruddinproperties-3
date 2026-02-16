@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { MapPin, Crown, Building, Star, Gem, Heart, Waves, Leaf, Sun } from "lucide-react"
 import { Modal } from "./form-modals/common-form-modal"
 
 export function ResortLiving() {
@@ -26,12 +25,12 @@ export function ResortLiving() {
   }, [])
 
   const features = [
-    { icon: MapPin, label: "Prime Location", description: "Beachside living" },
-    { icon: Crown, label: "Luxury Experience", description: "5-star standards" },
-    { icon: Building, label: "Premium Architecture", description: "Modern design" },
-    { icon: Star, label: "5 Star Living", description: "Resort lifestyle" },
-    { icon: Gem, label: "Classy Amenities", description: "46+ facilities" },
-    { icon: Heart, label: "Cohesive Community", description: "Wellness focused" },
+    { icon: "/New Icons/Icons_png_Infinity swimming pool.svg", label: "Prime Location", description: "Beachside living" },
+    { icon: "/New Icons/Icons_png_Majlis.svg", label: "Luxury Experience", description: "5-star standards" },
+    { icon: "/New Icons/Icons_png_Clubhouse .svg", label: "Premium Architecture", description: "Modern design" },
+    { icon: "/New Icons/Icons_png_Meditation Pod.svg", label: "5 Star Living", description: "Resort lifestyle" },
+    { icon: "/New Icons/Icons_png_Working Pod.svg", label: "Classy Amenities", description: "46+ facilities" },
+    { icon: "/New Icons/Icons_png_Meditation Zone.svg", label: "Cohesive Community", description: "Wellness focused" },
   ]
 
   return (
@@ -49,37 +48,33 @@ export function ResortLiving() {
         <div className="absolute top-20 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#DAAA97]/20 to-transparent" />
         <div className="absolute bottom-20 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#DAAA97]/20 to-transparent" />
         
-        {/* Floating Elements */}
-        <div className="absolute top-1/4 right-10 md:right-20">
-          <Waves className="w-8 h-8 text-[#DAAA97]/20 animate-pulse" style={{ animationDuration: '3s' }} />
-        </div>
-        <div className="absolute bottom-1/4 left-10 md:left-20">
-          <Leaf className="w-8 h-8 text-[#DAAA97]/20 animate-pulse" style={{ animationDuration: '4s' }} />
-        </div>
-        <div className="absolute top-1/2 right-1/4">
-          <Sun className="w-6 h-6 text-[#DAAA97]/15 animate-spin" style={{ animationDuration: '20s' }} />
-        </div>
+        {/* Floating Elements - Pure CSS Decorations */}
+        <div className="absolute top-1/4 right-10 md:right-20 w-8 h-8 border border-[#DAAA97]/20 rounded-full animate-pulse" style={{ animationDuration: '3s' }} />
+        <div className="absolute bottom-1/4 left-10 md:left-20 w-8 h-8 border border-[#DAAA97]/20 rounded-full animate-pulse" style={{ animationDuration: '4s' }} />
+        <div className="absolute top-1/2 right-1/4 w-6 h-6 border border-[#DAAA97]/15 rounded-full animate-spin" style={{ animationDuration: '20s' }} />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Main Content */}
-        <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DAAA97]/15 border border-[#DAAA97]/30 mb-6 backdrop-blur-sm">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#DAAA97] animate-pulse" />
-              <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">A Wellness Home</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
-              With Resort Living Built In
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#DAAA97] to-transparent mx-auto" />
-          </div>
+        <div className="max-w-7xl mx-auto">
+          {/* Two Column Layout - Content Left, Image Right */}
+          <div className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
+            
+            {/* Left - Content */}
+            <div className="space-y-6 order-2 lg:order-1">
+              {/* Header */}
+              <div>
+                <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DAAA97]/15 border border-[#DAAA97]/30 mb-6 backdrop-blur-sm">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#DAAA97] animate-pulse" />
+                  <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">A Wellness Home</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
+                  With Resort Living Built In
+                </h2>
+                <div className="w-24 h-1 bg-gradient-to-r from-[#DAAA97] via-[#DAAA97]/60 to-transparent" />
+              </div>
 
-          {/* Two Column Layout */}
-          <div className={`grid lg:grid-cols-2 gap-12 lg:gap-16 items-center transition-all duration-1000 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-            {/* Left - Description & CTA */}
-            <div className="space-y-6">
+              {/* Description */}
               <div className="space-y-4">
                 <p className="text-white/80 text-base md:text-lg leading-relaxed">
                   Treppan Living Privé is a residential project by <span className="text-[#DAAA97] font-semibold">Fakhruddin Properties</span>, designed for people who want comfort, privacy, and a calmer pace of living.
@@ -93,7 +88,7 @@ export function ResortLiving() {
               </div>
 
               {/* Price & CTA */}
-              <div className="flex flex-col sm:flex-row items-center gap-6 pt-6 border-t border-white/10 text-center sm:text-left">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 pt-6 border-t border-white/10">
                 <div>
                   <p className="text-xl sm:text-2xl font-semibold text-white">Price To Be Announced</p>
                 </div>
@@ -101,32 +96,64 @@ export function ResortLiving() {
               </div>
             </div>
 
-            {/* Right - Features Grid */}
-            <div className="grid grid-cols-2 gap-4">
-              {features.map((feature, idx) => (
-                <div
-                  key={idx}
-                  className={`group relative p-5 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-[#DAAA97]/40 hover:bg-[#DAAA97]/10 transition-all duration-500 text-center md:text-left ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-                  style={{ transitionDelay: `${300 + idx * 100}ms` }}
-                >
-                  {/* Glow Effect */}
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#DAAA97]/0 to-[#DAAA97]/0 group-hover:from-[#DAAA97]/10 group-hover:to-transparent transition-all duration-500" />
+            {/* Right - Highlighted Image */}
+            <div className={`order-1 lg:order-2 transition-all duration-1000 delay-200 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
+              <div className="relative">
+                {/* Decorative Glow Behind Image */}
+                <div className="absolute -inset-4 bg-gradient-to-r from-[#DAAA97]/30 via-[#DAAA97]/20 to-[#DAAA97]/30 rounded-3xl blur-2xl opacity-60" />
+                
+                {/* Image Container */}
+                <div className="relative group">
+                  {/* Decorative Frame */}
+                  <div className="absolute -inset-1 bg-gradient-to-r from-[#DAAA97] via-[#DAAA97]/60 to-[#DAAA97] rounded-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500" />
                   
-                  <div className="relative z-10">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#DAAA97]/20 to-[#DAAA97]/5 flex items-center justify-center mb-4 mx-auto md:mx-0 group-hover:scale-110 transition-transform duration-300">
-                      <feature.icon className="w-6 h-6 text-[#DAAA97]" />
-                    </div>
-                    <h3 className="text-white font-semibold text-sm sm:text-base mb-1">{feature.label}</h3>
-                    <p className="text-white/50 text-xs sm:text-sm">{feature.description}</p>
-                  </div>
-
-                  {/* Corner Accent */}
-                  <div className="absolute top-0 right-0 w-12 h-12 overflow-hidden rounded-tr-2xl">
-                    <div className="absolute top-0 right-0 w-6 h-6 bg-[#DAAA97]/0 group-hover:bg-[#DAAA97]/20 transform rotate-45 translate-x-3 -translate-y-3 transition-all duration-300" />
+                  {/* Main Image */}
+                  <div className="relative rounded-xl overflow-hidden">
+                    <img
+                      src="/john-treppan-living.webp"
+                      alt="Treppan Living Privé - A Wellness Home"
+                      className="w-full h-auto object-cover rounded-xl"
+                    />
+                    
+                    {/* Subtle Overlay Gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#334058]/40 via-transparent to-transparent pointer-events-none" />
+                    
+                    {/* Corner Accents */}
+                    <div className="absolute top-3 left-3 sm:top-4 sm:left-4 w-6 h-6 sm:w-8 sm:h-8 border-l-2 border-t-2 border-[#DAAA97] rounded-tl-lg opacity-80" />
+                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-6 h-6 sm:w-8 sm:h-8 border-r-2 border-t-2 border-[#DAAA97] rounded-tr-lg opacity-80" />
+                    <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 w-6 h-6 sm:w-8 sm:h-8 border-l-2 border-b-2 border-[#DAAA97] rounded-bl-lg opacity-80" />
+                    <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-6 h-6 sm:w-8 sm:h-8 border-r-2 border-b-2 border-[#DAAA97] rounded-br-lg opacity-80" />
                   </div>
                 </div>
-              ))}
+                
+                {/* Caption Badge */}
+                <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 sm:px-6 py-2 bg-[#334058] border border-[#DAAA97]/40 rounded-full shadow-lg">
+                  <p className="text-xs sm:text-sm text-[#DAAA97] font-semibold whitespace-nowrap">Experience Wellness Living</p>
+                </div>
+              </div>
             </div>
+          </div>
+
+          {/* Features Grid - Below */}
+          <div className={`mt-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 transition-all duration-1000 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
+            {features.map((feature, idx) => (
+              <div
+                key={idx}
+                className="group relative p-4 sm:p-5 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-[#DAAA97]/40 hover:bg-[#DAAA97]/10 transition-all duration-500 text-center"
+                style={{ transitionDelay: `${400 + idx * 80}ms` }}
+              >
+                {/* Glow Effect */}
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#DAAA97]/0 to-[#DAAA97]/0 group-hover:from-[#DAAA97]/10 group-hover:to-transparent transition-all duration-500" />
+                
+                <div className="relative z-10">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#DAAA97]/20 to-[#DAAA97]/5 flex items-center justify-center mb-3 mx-auto group-hover:scale-110 transition-transform duration-300">
+                    <img src={feature.icon} alt={feature.label} className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
+                  </div>
+                  <h3 className="text-white font-semibold text-xs sm:text-sm mb-1">{feature.label}</h3>
+                  <p className="text-white/50 text-[10px] sm:text-xs">{feature.description}</p>
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Bottom Stats */}

@@ -65,10 +65,10 @@ export function Overview({ isGlobalPage, isEOIPage, content }: OverviewProps) {
             With Resort Living Built In
           </h2>
           <p className="max-w-3xl mx-auto text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed mb-4">
-            Treppan Living Privé is a residential project by Fakhruddin Properties, designed for people who want comfort, privacy, and a calmer pace of living.
+            Treppan Living Privé is a residential project by Fakhruddin Properties, designed for people who want comfort, privacy, and a calmer pace of living. The project is part of the Treppan Living ecosystem, a brand endorsed by John Abraham, the global filmstar known for his focus on health and wellness. The ideals reflect the philosophy of Treppan Living in creating ecosystems that provide a better life for all residents.
           </p>
           <p className="max-w-3xl mx-auto text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed mb-4">
-            It brings together 46 amenities and biohacking-focused experiences, so wellness feels close, easy, and part of daily routine rather than a special plan.
+            Treppan Living Privé brings together 46 amenities and biohacking-focused experiences, so wellness feels close, easy, and part of daily routine rather than a special plan.
           </p>
           <p className="max-w-3xl mx-auto text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed mb-8">
             Homes are supported by clean indoor air, mineralised drinking water, AI-enabled features, and service-led operations that keep shared spaces running smoothly.

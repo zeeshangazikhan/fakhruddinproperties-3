@@ -58,41 +58,41 @@ export function Amenities() {
     "Roof Deck Sun Beds",
   ]
 
-  // Helper to map amenity name to icon file name
+  // Helper to map amenity name to icon file name from New Icons folder
   function getAmenityIcon(amenity: string): string {
     const map: Record<string, string> = {
-      "Pool": "Splashpool.svg",
-      "Aqua Gym": "Aquagym.svg",
-      "Endless Pool": "infinityswimmingpool.svg",
-      "Water Loungers": "Sunkenseaters.svg",
-      "Sun Beds": "sundeckcabana.svg",
-      "Cabanas": "cabanaseating.svg",
-      "BBQ Seating": "bbqpits.svg",
-      "Hangout Area": "poolsidelounge.svg",
-      "Working Pods": "workingpods.svg",
-      "Club House": "Multipurposehall.svg",
-      "Misting Majlis": "privatecourtyard.svg",
-      "Green House Cafe": "greenhousecafe.svg",
-      "Gym": "indoorgym.svg",
-      "Outdoor Gym": "outdoorgym.svg",
-      "Steam": "steamroom.svg",
-      "Sauna": "himalayansaltbricksauna.svg",
-      "Hot Plunge": "hotplunge.svg",
-      "Cryotherapy": "cryotherapy.svg",
-      "Hyperbaric Chamber": "hyperbaricoxygen.svg",
-      "Massage Bed": "massagebeds.svg",
-      "Red Light Therapy": "redlighttherapy.svg",
-      "Kids Pool": "Kidspool.svg",
-      "Kids Adventure Wall": "Kidsadventurewall.svg",
-      "Kids Play Area": "Kidsplayarea.svg",
-      "Zip Lines": "Wallclimbing.svg",
-      "Sand Pit Playground": "Sandpitplayground.svg",
-      "Infinity Pool": "infinityswimmingpool.svg",
-      "Roof Top Water Lounger": "rooftopseaviewinfinitypool.svg",
-      "Open Shower": "openkitchen.svg",
-      "Roof Deck Sun Beds": "sundeckcabana.svg",
+      "Pool": "Icons_png_splash pool.svg",
+      "Aqua Gym": "Icons_png_Aqua Gym.svg",
+      "Endless Pool": "Icons_png_Infinity swimming pool.svg",
+      "Water Loungers": "Icons_png_Poolside Deck.svg",
+      "Sun Beds": "Icons_png_Poolside Deck.svg",
+      "Cabanas": "Icons_png_Cabana seating.svg",
+      "BBQ Seating": "Icons_png_BBQ Pits.svg",
+      "Hangout Area": "Icons_png_Poolside Deck.svg",
+      "Working Pods": "Icons_png_Working Pod.svg",
+      "Club House": "Icons_png_Clubhouse .svg",
+      "Misting Majlis": "Icons_png_Majlis.svg",
+      "Green House Cafe": "Icons_png_Greenhouse cafe.svg",
+      "Gym": "Icons_png_Indoor Gym.svg",
+      "Outdoor Gym": "Icons_png_Outdoor Gym.svg",
+      "Steam": "Icons_png_Steam RVoom.svg",
+      "Sauna": "Icons_png_Himalayan Salt brick sauna.svg",
+      "Hot Plunge": "Icons_png_Cold Plunge.svg",
+      "Cryotherapy": "Icons_png_Cryotherapy.svg",
+      "Hyperbaric Chamber": "Icons_png_Hyperbaric Oxygen Therapy.svg",
+      "Massage Bed": "Icons_png_Massage Bed.svg",
+      "Red Light Therapy": "Icons_png_Red Light Therapy.svg",
+      "Kids Pool": "Icons_png_Kids pool icon.svg",
+      "Kids Adventure Wall": "Icons_png_Kids adventure wall.svg",
+      "Kids Play Area": "Icons_png_Kids Play Area.svg",
+      "Zip Lines": "Icons_png_Skating loop.svg",
+      "Sand Pit Playground": "Icons_png_Sand Pit Playground.svg",
+      "Infinity Pool": "Icons_png_Infinity swimming pool.svg",
+      "Roof Top Water Lounger": "Icons_png_Rooftop sea view infinity pool.svg",
+      "Open Shower": "Icons_png_Open Shower.svg",
+      "Roof Deck Sun Beds": "Icons_png_Poolside Deck.svg",
     }
-    return map[amenity] || "locationiconsvg-04.svg"
+    return map[amenity] || "Icons_png-07.svg"
   }
 
   return (
@@ -143,7 +143,7 @@ export function Amenities() {
                 <div className="relative flex items-center gap-4">
                   <div className="p-2 rounded-[4px] bg-[#DAAA97]/10 group-hover:bg-[#DAAA97]/20 transition-colors duration-300 flex items-center justify-center">
                     <Image
-                      src={`/aminities/${getAmenityIcon(amenity)}`}
+                      src={`/New Icons/${getAmenityIcon(amenity)}`}
                       alt={amenity + " icon"}
                       width={28}
                       height={28}
