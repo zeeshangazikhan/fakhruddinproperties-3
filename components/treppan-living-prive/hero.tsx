@@ -10,9 +10,13 @@ interface HeroProps {
   isGlobalPage?: boolean;
   isEOIPage?: boolean;
   content?: HeroContent;
+  videoUrl?: string;
+  heroImageUrl?: string;
+  logoUrl?: string;
+  pdfUrl?: string;
 }
 
-export function Hero({ isGlobalPage, isEOIPage, content }: HeroProps) {
+export function Hero({ isGlobalPage, isEOIPage, content, videoUrl, heroImageUrl, logoUrl, pdfUrl }: HeroProps) {
   // Use provided content or fallback to defaults
   const heroData = content || defaultHeroContent;
   const [isVisible, setIsVisible] = useState(false);
@@ -52,7 +56,7 @@ export function Hero({ isGlobalPage, isEOIPage, content }: HeroProps) {
             playsInline
             aria-hidden
           >
-            <source src="/video/Treppan%20Living%20Priv%C3%A9%20-%20Fakhruddin%20Properties.mp4" type="video/mp4" />
+            <source src={videoUrl || "/video/Treppan%20Living%20Priv%C3%A9%20-%20Fakhruddin%20Properties.mp4"} type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/40 to-black/60" />
           <div className="absolute inset-0 bg-[#1a1a1a]/20" />
@@ -61,7 +65,7 @@ export function Hero({ isGlobalPage, isEOIPage, content }: HeroProps) {
         <div
           className="absolute inset-0 bg-cover bg-[position:25%_center] md:bg-center transition-transform duration-12000 ease-out scale-110"
           style={{
-            backgroundImage: "url('/treppan-living-prive-images/treppan-living-prive-hero.webp')",
+            backgroundImage: `url('${heroImageUrl || "/treppan-living-prive-images/treppan-living-prive-hero.webp"}')`,
             transform: isVisible ? "scale(1)" : "scale(1.2)",
           }}
         >
@@ -100,7 +104,7 @@ export function Hero({ isGlobalPage, isEOIPage, content }: HeroProps) {
         <div className="max-w-4xl mx-auto mb-4 sm:mb-6 animate-fade-in animation-delay-500">
           <div className="mb-2 sm:mb-3">
             <img
-              src="/treppan-living-prive-svg2.svg"
+              src={logoUrl || "/treppan-living-prive-svg2.svg"}
               alt="Treppan Living Privé"
               className="mx-auto w-[300px] sm:w-[500px] md:w-[600px] object-contain drop-shadow-2xl filter brightness-0 invert"
             />
@@ -125,7 +129,7 @@ export function Hero({ isGlobalPage, isEOIPage, content }: HeroProps) {
           ) : (
             <>
               <div className="w-full sm:w-auto flex justify-center">
-                <Modal title="Download Brochure" pdfUrl="/Treppan-Living-Prive-Brochure.pdf" />
+                <Modal title="Download Brochure" pdfUrl={pdfUrl || "/Treppan-Living-Prive-Brochure.pdf"} />
               </div>
               <div className="w-full sm:w-auto flex justify-center">
                 <Modal title="Book a Meeting" />

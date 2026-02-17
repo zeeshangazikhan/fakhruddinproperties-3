@@ -6,7 +6,14 @@ import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 
-export function VisualTour() {
+interface VisualTourProps {
+  heading?: string;
+  exteriorImages?: { src: string; alt: string }[];
+  interiorImages?: { src: string; alt: string }[];
+  amenitiesImages?: { src: string; alt: string }[];
+}
+
+export function VisualTour({ heading: headingProp, exteriorImages: extProp, interiorImages: intProp, amenitiesImages: amenProp }: VisualTourProps) {
   const [activeTab, setActiveTab] = useState<"exterior" | "interior" | "amenities">("exterior")
   const [isVisible, setIsVisible] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -33,7 +40,7 @@ export function VisualTour() {
     setCurrentIndex(0)
   }, [activeTab])
 
-  const exteriorImages = [
+  const exteriorImages = extProp ?? [
     { src: "/Treppan-Tower-exterior-1.webp", alt: "Exterior - Podium View" },
     { src: "/Treppan-Tower-exterior-2.webp", alt: "Exterior - Podium View 2" },
     { src: "/Treppan-Tower-exterior-3.webp", alt: "Exterior - Aerial View" },
@@ -43,7 +50,7 @@ export function VisualTour() {
     { src: "/Treppan-Tower-exterior-7.webp", alt: "Exterior - Front Facade 2" },
   ]
 
-  const interiorImages = [
+  const interiorImages = intProp ?? [
     { src: "/Treppan-Tower-interior-1.webp", alt: "Interior - 2 BR -Living Room" },
     { src: "/Treppan-Tower-interior-2.webp", alt: "Interior - 3 BR - Bathroom" },
     { src: "/Treppan-Tower-interior-3.webp", alt: "Interior - 2BR - Bedroom" },
@@ -59,7 +66,7 @@ export function VisualTour() {
   ]
 
   // Amenities tab: show actual images from public/
-  const amenitiesImages = [
+  const amenitiesImages = amenProp ?? [
     { src: "/Treppan-Tower-amenities-1.webp", alt: "Amenity - Rooftop Infinity Pool" },
     { src: "/Treppan-Tower-amenities-2.webp", alt: "Amenity - Balcony Jacuzzi" },
     { src: "/Treppan-Tower-amenities-3.webp", alt: "Amenity - Rooftop Lounge" },
@@ -98,7 +105,7 @@ export function VisualTour() {
         <h2
           className={`text-xl sm:text-3xl md:text-4xl font-bold text-center mb-10 md:mb-16 lg:mb-20 leading-tight text-gray-900 transition-all duration-1000 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
         >
-          Explore Treppan Tower
+          {headingProp || "Explore Treppan Tower"}
         </h2>
 
         <div

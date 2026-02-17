@@ -3,7 +3,33 @@
 import { useEffect, useRef, useState } from "react"
 import { Modal } from "./form-modals/common-form-modal"
 
-export function ResortLiving() {
+interface ResortLivingProps {
+  tagline?: string
+  heading?: string
+  description1?: string
+  description2?: string
+  description3?: string
+  image?: string
+  imageCaption?: string
+  priceText?: string
+  features?: { icon: string; title: string; description?: string }[]
+  stats?: { value: string; label: string }[]
+  pdfUrl?: string
+}
+
+export function ResortLiving({
+  tagline = "A Wellness Home",
+  heading = "With Resort Living Built In",
+  description1 = "Treppan Living Privé is a residential project by Fakhruddin Properties, designed for people who want comfort, privacy, and a calmer pace of living.",
+  description2 = "It brings together 46 amenities and biohacking-focused experiences, so wellness feels close, easy, and part of daily routine.",
+  description3 = "Homes are supported by clean indoor air, mineralised drinking water, AI-enabled features, and service-led operations.",
+  image = "/john-treppan-living.webp",
+  imageCaption = "Experience Wellness Living",
+  priceText = "Price To Be Announced",
+  features: featuresProp,
+  stats: statsProp,
+  pdfUrl = "/Treppan-Living-Prive-Brochure.pdf",
+}: ResortLivingProps) {
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLDivElement>(null)
 
@@ -24,13 +50,13 @@ export function ResortLiving() {
     return () => observer.disconnect()
   }, [])
 
-  const features = [
-    { icon: "/New Icons/Icons_png_Infinity swimming pool.svg", label: "Prime Location", description: "Beachside living" },
-    { icon: "/New Icons/Icons_png_Majlis.svg", label: "Luxury Experience", description: "5-star standards" },
-    { icon: "/New Icons/Icons_png_Clubhouse .svg", label: "Premium Architecture", description: "Modern design" },
-    { icon: "/New Icons/Icons_png_Meditation Pod.svg", label: "5 Star Living", description: "Resort lifestyle" },
-    { icon: "/New Icons/Icons_png_Working Pod.svg", label: "Classy Amenities", description: "46+ facilities" },
-    { icon: "/New Icons/Icons_png_Meditation Zone.svg", label: "Cohesive Community", description: "Wellness focused" },
+  const features = featuresProp ?? [
+    { icon: "/New Icons/Icons_png_Infinity swimming pool.svg", title: "Prime Location", description: "Beachside living" },
+    { icon: "/New Icons/Icons_png_Majlis.svg", title: "Luxury Experience", description: "5-star standards" },
+    { icon: "/New Icons/Icons_png_Clubhouse .svg", title: "Premium Architecture", description: "Modern design" },
+    { icon: "/New Icons/Icons_png_Meditation Pod.svg", title: "5 Star Living", description: "Resort lifestyle" },
+    { icon: "/New Icons/Icons_png_Working Pod.svg", title: "Classy Amenities", description: "46+ facilities" },
+    { icon: "/New Icons/Icons_png_Meditation Zone.svg", title: "Cohesive Community", description: "Wellness focused" },
   ]
 
   return (
@@ -66,10 +92,10 @@ export function ResortLiving() {
               <div>
                 <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DAAA97]/15 border border-[#DAAA97]/30 mb-6 backdrop-blur-sm">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#DAAA97] animate-pulse" />
-                  <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">A Wellness Home</span>
+                  <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">{tagline}</span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
-                  With Resort Living Built In
+                  {heading}
                 </h2>
                 <div className="w-24 h-1 bg-gradient-to-r from-[#DAAA97] via-[#DAAA97]/60 to-transparent" />
               </div>
@@ -77,22 +103,22 @@ export function ResortLiving() {
               {/* Description */}
               <div className="space-y-4">
                 <p className="text-white/80 text-base md:text-lg leading-relaxed">
-                  Treppan Living Privé is a residential project by <span className="text-[#DAAA97] font-semibold">Fakhruddin Properties</span>, designed for people who want comfort, privacy, and a calmer pace of living.
+                  {description1}
                 </p>
                 <p className="text-white/70 text-base md:text-lg leading-relaxed">
-                  It brings together <span className="text-white font-semibold">46 amenities</span> and biohacking-focused experiences, so wellness feels close, easy, and part of daily routine.
+                  {description2}
                 </p>
                 <p className="text-white/70 text-base md:text-lg leading-relaxed">
-                  Homes are supported by clean indoor air, mineralised drinking water, AI-enabled features, and service-led operations.
+                  {description3}
                 </p>
               </div>
 
               {/* Price & CTA */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 pt-6 border-t border-white/10">
                 <div>
-                  <p className="text-xl sm:text-2xl font-semibold text-white">Price To Be Announced</p>
+                  <p className="text-xl sm:text-2xl font-semibold text-white">{priceText}</p>
                 </div>
-                <Modal title="Download Brochure" pdfUrl="/Treppan-Living-Prive-Brochure.pdf" />
+                <Modal title="Download Brochure" pdfUrl={pdfUrl} />
               </div>
             </div>
 
@@ -110,7 +136,7 @@ export function ResortLiving() {
                   {/* Main Image */}
                   <div className="relative rounded-xl overflow-hidden">
                     <img
-                      src="/john-treppan-living.webp"
+                      src={image}
                       alt="Treppan Living Privé - A Wellness Home"
                       className="w-full h-auto object-cover rounded-xl"
                     />
@@ -128,7 +154,7 @@ export function ResortLiving() {
                 
                 {/* Caption Badge */}
                 <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 sm:px-6 py-2 bg-[#334058] border border-[#DAAA97]/40 rounded-full shadow-lg">
-                  <p className="text-xs sm:text-sm text-[#DAAA97] font-semibold whitespace-nowrap">Experience Wellness Living</p>
+                  <p className="text-xs sm:text-sm text-[#DAAA97] font-semibold whitespace-nowrap">{imageCaption}</p>
                 </div>
               </div>
             </div>
@@ -147,9 +173,9 @@ export function ResortLiving() {
                 
                 <div className="relative z-10">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#DAAA97]/20 to-[#DAAA97]/5 flex items-center justify-center mb-3 mx-auto group-hover:scale-110 transition-transform duration-300">
-                    <img src={feature.icon} alt={feature.label} className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
+                    <img src={feature.icon} alt={feature.title} className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
                   </div>
-                  <h3 className="text-white font-semibold text-xs sm:text-sm mb-1">{feature.label}</h3>
+                  <h3 className="text-white font-semibold text-xs sm:text-sm mb-1">{feature.title}</h3>
                   <p className="text-white/50 text-[10px] sm:text-xs">{feature.description}</p>
                 </div>
               </div>
@@ -158,14 +184,14 @@ export function ResortLiving() {
 
           {/* Bottom Stats */}
           <div className={`mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 transition-all duration-1000 delay-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-            {[
-              { number: "46+", label: "Premium Amenities" },
-              { number: "24/7", label: "Concierge Service" },
-              { number: "100%", label: "Wellness Focused" },
-              { number: "5★", label: "Living Standard" },
-            ].map((stat, idx) => (
+            {(statsProp ?? [
+              { value: "46+", label: "Premium Amenities" },
+              { value: "24/7", label: "Concierge Service" },
+              { value: "100%", label: "Wellness Focused" },
+              { value: "5★", label: "Living Standard" },
+            ]).map((stat, idx) => (
               <div key={idx} className="text-center p-4 rounded-xl bg-white/5 border border-white/5 hover:border-[#DAAA97]/30 transition-all duration-300">
-                <p className="text-2xl sm:text-3xl font-bold text-[#DAAA97] mb-1">{stat.number}</p>
+                <p className="text-2xl sm:text-3xl font-bold text-[#DAAA97] mb-1">{stat.value}</p>
                 <p className="text-xs sm:text-sm text-white/60">{stat.label}</p>
               </div>
             ))}

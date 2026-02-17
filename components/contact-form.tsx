@@ -104,9 +104,10 @@ interface ContactFormProps {
   title?: string;
   pdfUrl?: string;
   onSuccess?: () => void;
+  bgImage?: string;
 }
 
-export function ContactForm({ isModal = false, title, pdfUrl, onSuccess }: ContactFormProps) {
+export function ContactForm({ isModal = false, title, pdfUrl, onSuccess, bgImage }: ContactFormProps) {
   // --- HUBSPOT CONFIGURATION ---
   const PORTAL_ID = "49053274";
   const FORM_ID = "4409cad0-4c2d-4fd2-9482-25315148f96f";
@@ -345,7 +346,7 @@ export function ContactForm({ isModal = false, title, pdfUrl, onSuccess }: Conta
   // If used as a standalone section, return with section wrapper
   return (
     <section className="py-24 md:py-32 bg-linear-to-br from-[#1a2332] via-[#2c3e50] to-[#34495e] relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url('/modern-luxury-apartment-building-exterior-at-night.jpg')", backgroundSize: 'cover', backgroundPosition: 'center center' }} />
+      <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `url('${bgImage || "/modern-luxury-apartment-building-exterior-at-night.jpg"}')`, backgroundSize: 'cover', backgroundPosition: 'center center' }} />
       <div className="absolute inset-0 opacity-30">
         <div className="absolute top-20 right-20 w-96 h-96 bg-[#DAAA97] rounded-lg blur-3xl animate-float" />
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#334058] rounded-lg blur-3xl animate-float-delayed" />

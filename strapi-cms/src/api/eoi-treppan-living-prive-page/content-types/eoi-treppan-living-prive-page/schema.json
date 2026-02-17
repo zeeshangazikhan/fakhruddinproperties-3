@@ -1,0 +1,19 @@
+{
+  "kind": "singleType",
+  "collectionName": "eoi_treppan_living_prive_pages",
+  "info": {
+    "singularName": "eoi-treppan-living-prive-page",
+    "pluralName": "eoi-treppan-living-prive-pages",
+    "displayName": "EOI Treppan Living Prive Page",
+    "description": "CMS page content for /eoi-treppan-living-prive"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "pageTitle": { "type": "string", "required": true, "default": "EOI Treppan Living Prive Page" },
+    "hero": { "type": "component", "repeatable": false, "component": "shared.hero-content", "required": true },
+    "overview": { "type": "component", "repeatable": false, "component": "shared.overview-content", "required": true },
+    "eoiForm": { "type": "component", "repeatable": false, "component": "shared.eoi-form-content", "required": true },
+    "stickyFooterItems": { "type": "component", "repeatable": true, "component": "shared.sticky-footer-item" }
+  }
+}

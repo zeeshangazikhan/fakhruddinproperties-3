@@ -7,7 +7,15 @@ import { BookMeetingModal } from "@/components/form-modals/book-meeting-modal"
 import { DownloadBrochureModal2 } from "@/components/download-brochure-modal2"
 import { Modal } from "./form-modals/common-form-modal"
 
-export function CallToAction() {
+interface CallToActionProps {
+  badge?: string;
+  heading?: string;
+  description1?: string;
+  description2?: string;
+  pdfUrl?: string;
+}
+
+export function CallToAction({ badge, heading, description1, description2, pdfUrl }: CallToActionProps) {
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLDivElement>(null)
 
@@ -51,20 +59,20 @@ export function CallToAction() {
           <div className="flex justify-center animate-fade-in">
             <div className="inline-flex items-center gap-1 sm:gap-2 px-3 sm:px-6 py-1.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#DAAA97]/15 to-[#DAAA97]/8 border border-[#DAAA97]/20 mb-4 sm:mb-6">
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#DAAA97]" />
-              <p className="text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#DAAA97] font-bold">UAE's First Longevity Living Community</p>
+              <p className="text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#DAAA97] font-bold">{badge || "UAE's First Longevity Living Community"}</p>
             </div>
           </div>
 
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4 text-center animate-fade-in animation-delay-200 leading-tight tracking-tight drop-shadow-lg">
-            Ready to Experience Treppan Tower?
+            {heading || "Ready to Experience Treppan Tower?"}
           </h2>
 
           <p className="text-white/90 text-base md:text-lg leading-relaxed mb-3 text-center animate-fade-in animation-delay-300 px-4 max-w-3xl mx-auto">
-            Step into a world where thoughtful design meets future-ready living.
+            {description1 || "Step into a world where thoughtful design meets future-ready living."}
           </p>
 
           <p className="text-white/80 text-base md:text-lg leading-relaxed mb-10 text-center animate-fade-in animation-delay-300 px-4 max-w-3xl mx-auto">
-            Experience a tranquil, villa-led sanctuary with calm at its core. From AI-enabled smart homes to wellness-centred design and 20+ curated amenities, Treppan Tower transforms everyday life into a rhythm of balance and ease.
+            {description2 || "Experience a tranquil, villa-led sanctuary with calm at its core. From AI-enabled smart homes to wellness-centred design and 20+ curated amenities, Treppan Tower transforms everyday life into a rhythm of balance and ease."}
           </p>
 
           {/*
@@ -91,7 +99,7 @@ export function CallToAction() {
               <Modal title="Book a meeting" />
             </div>
             <div className="w-full sm:w-auto flex justify-center">
-              <Modal title="Download Brochure" pdfUrl="/Treppan-Tower-Brochure.pdf" />
+              <Modal title="Download Brochure" pdfUrl={pdfUrl || "/Treppan-Tower-Brochure.pdf"} />
             </div>
           </div>
         </div>

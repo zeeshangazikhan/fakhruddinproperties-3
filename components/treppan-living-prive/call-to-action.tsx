@@ -7,7 +7,21 @@ import { BookMeetingModal } from "./form-modals/book-meeting-modal"
 import { DownloadBrochureModal2 } from "./download-brochure-modal2"
 import { Modal } from "./form-modals/common-form-modal"
 
-export function CallToAction() {
+interface CallToActionProps {
+  badge?: string
+  heading?: string
+  description1?: string
+  description2?: string
+  pdfUrl?: string
+}
+
+export function CallToAction({
+  badge = "UAE's First Longevity Living Community",
+  heading = "Ready to Experience Treppan Living Prive?",
+  description1 = "Step into a world where thoughtful design meets future-ready living.",
+  description2 = "Experience a tranquil, villa-led sanctuary with calm at its core. From AI-enabled smart homes to wellness-centred design and 20+ curated amenities, Treppan Serenique Prive transforms everyday life into a rhythm of balance and ease.",
+  pdfUrl = "/Treppan-Living-Prive-Brochure.pdf",
+}: CallToActionProps) {
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLDivElement>(null)
 
@@ -51,17 +65,17 @@ export function CallToAction() {
           <div className={`text-center mb-10 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
             <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DAAA97]/15 border border-[#DAAA97]/30 mb-6 backdrop-blur-sm">
               <div className="w-1.5 h-1.5 rounded-full bg-[#DAAA97] animate-pulse" />
-              <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">UAE's First Longevity Living Community</span>
+              <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">{badge}</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-              Ready to Experience Treppan Living Prive?
+              {heading}
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#DAAA97] to-transparent mx-auto mb-6" />
             <p className="max-w-3xl mx-auto text-white/80 text-sm sm:text-base md:text-lg mb-3">
-              Step into a world where thoughtful design meets future-ready living.
+              {description1}
             </p>
             <p className="max-w-3xl mx-auto text-white/70 text-sm sm:text-base md:text-lg">
-              Experience a tranquil, villa-led sanctuary with calm at its core. From AI-enabled smart homes to wellness-centred design and 20+ curated amenities, Treppan Serenique Prive transforms everyday life into a rhythm of balance and ease.
+              {description2}
             </p>
           </div>
 
@@ -89,7 +103,7 @@ export function CallToAction() {
               <Modal title="Book a meeting" />
             </div>
             <div className="w-full sm:w-auto flex justify-center">
-              <Modal title="Download Brochure" pdfUrl="/Treppan-Tower-Brochure.pdf" />
+              <Modal title="Download Brochure" pdfUrl={pdfUrl} />
             </div>
           </div>
         </div>

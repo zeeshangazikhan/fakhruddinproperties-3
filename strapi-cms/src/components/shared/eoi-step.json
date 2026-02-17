@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_eoi_steps",
+  "info": {
+    "displayName": "EOI Step",
+    "description": "Step shown in EOI process"
+  },
+  "options": {},
+  "attributes": {
+    "step": {
+      "type": "text",
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

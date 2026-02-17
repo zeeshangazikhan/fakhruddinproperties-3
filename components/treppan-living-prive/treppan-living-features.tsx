@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react"
 
-const features = [
+interface TreppanLivingFeaturesProps {
+  tagline?: string
+  heading?: string
+  features?: Array<{ icon: string; title: string; description: string }>
+}
+
+const defaultFeatures = [
   {
     icon: "/New Icons/Icons_png-24.svg",
     title: "AI-Enabled Smart Homes",
@@ -45,7 +51,8 @@ const features = [
   },
 ]
 
-export function TreppanLivingFeatures() {
+export function TreppanLivingFeatures({ tagline = "Smart Living", heading = "Treppan Living Features", features: featuresProp }: TreppanLivingFeaturesProps = {}) {
+  const features = featuresProp && featuresProp.length > 0 ? featuresProp : defaultFeatures
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLDivElement>(null)
 
@@ -82,10 +89,10 @@ export function TreppanLivingFeatures() {
         <div className={`text-center mb-12 md:mb-16 lg:mb-20 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DAAA97]/15 border border-[#DAAA97]/30 mb-6 backdrop-blur-sm">
             <div className="w-1.5 h-1.5 rounded-full bg-[#DAAA97] animate-pulse" />
-            <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">Smart Living</span>
+            <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">{tagline}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
-            Treppan Living Features
+            {heading}
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#DAAA97] to-transparent mx-auto" />
         </div>

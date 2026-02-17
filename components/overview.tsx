@@ -6,10 +6,18 @@ import { useEffect, useRef, useState } from "react"
 import { Download, Sparkles, Waves, TreePalm, Droplets, Wind, Brain, Zap, Home } from "lucide-react"
 import { DownloadBrochureModal } from "@/components/download-brochure-modal"
 import { Modal } from "./form-modals/common-form-modal"
+import {
+  TowerOverviewContent,
+  defaultTowerOverviewContent,
+} from "@/lib/tower-strapi"
 
-export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
+export function Overview({ isGlobalPage, content }: { isGlobalPage?: boolean; content?: TowerOverviewContent }) {
 
-  const price = isGlobalPage ? "$ 313K" : "AED 1.15M";
+  const overviewData = content || defaultTowerOverviewContent;
+
+  const price = isGlobalPage
+    ? overviewData.startingPriceGlobal || overviewData.startingPrice
+    : overviewData.startingPrice;
 
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -31,17 +39,21 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
     return () => observer.disconnect()
   }, [])
 
-  const features = [
-    { icon: TreePalm, title: "Sanctuary from City Life", desc: "Treppan Tower is secluded from the city’s noise, offering a serene environment for families to relax and recharge." },
-    { icon: Sparkles, title: "Community-Centric Living", desc: "Two floors of thoughtfully designed amenities create spaces for residents to socialize, connect, and engage as one vibrant community." },
-    { icon: Zap, title: "Extensive Amenities", desc: "Residents enjoy two full floors dedicated to fitness, entertainment, wellness, recreation, and leisure activities." },
-    { icon: Wind, title: "Natural Light and Fresh Air", desc: "Expansive windows and greenery ensure sunlight and gentle breezes fill the lobby and living spaces, enhancing calm and well-being." },
-    { icon: Droplets, title: "Wellness-Focused Homes", desc: "Smart sustainable systems, purified water, clean indoor air, and advanced waste management ensure every home truly cares for its residents." },
-    { icon: Home, title: "Fully Furnished Residences", desc: "Apartments and sky villas come complete with elegant, ready-to live-in furnishings, blending style and functionality seamlessly." },
-    { icon: Brain, title: "AI-Enabled Smart Homes", desc: "Cutting-edge smart home features make everyday living effortless, convenient, and secure." },
-    { icon: Waves, title: "Breathtaking Views", desc: "Open vistas overlook Jumeirah Lake Towers, allowing residents to enjoy Dubai’s skyline from the comfort of home." },
-    { icon: Sparkles, title: "Thoughtful, Elegant Design", desc: "Polished textures, premium finishes, and nature-inspired decor create homes that feel sophisticated, warm, and welcoming." },
-  ]
+  const featureIconMap = {
+    Sparkles,
+    Waves,
+    TreePalm,
+    Droplets,
+    Wind,
+    Brain,
+    Zap,
+    Home,
+  } as const;
+
+  const features = overviewData.features.map((feature) => ({
+    ...feature,
+    icon: featureIconMap[feature.icon as keyof typeof featureIconMap] || Sparkles,
+  }));
 
   return (
     <section
@@ -72,7 +84,7 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
 
           <h2 className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight transition-all duration-1000 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
             <span style={{ animationDuration: '8s' }} className="bg-gradient-to-r from-[#334058] via-[#DAAA97] to-[#4a5d7a] bg-clip-text text-transparent tracking-tight max-w-3xl mx-auto block drop-shadow-[0_8px_30px_rgba(51,64,88,0.15)] animate-shimmer transition-transform duration-500 ease-out hover:scale-105">
-              A Haven of Curated Urban Living
+               {overviewData.sectionTitle}
             </span>
             <span className="mt-3 block h-1 w-36 bg-gradient-to-r from-transparent via-[#DAAA97] to-transparent rounded-full mx-auto opacity-90" />
           </h2>
@@ -85,7 +97,7 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
               <div className="rounded-2xl overflow-hidden p-0.5 bg-gradient-to-br from-white/20 to-transparent shadow-sm">
                 <div className="relative aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9] lg:aspect-[21/8] rounded-lg overflow-hidden bg-gray-50">
                   <Image
-                    src="/treppan-tower-overview.webp"
+                    src={overviewData.heroImage || defaultTowerOverviewContent.heroImage || "/treppan-tower-overview.webp"}
                     alt="Treppan Tower Overview"
                     fill
                     className="object-cover transform group-hover:scale-102 transition-transform duration-1000"
@@ -109,11 +121,11 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
                     <div className="w-1.5 h-12 rounded-full bg-gradient-to-b from-[#DAAA97] to-[#c99b86] flex-shrink-0 mt-1" />
                     <div className="max-w-3xl">
                       <p className="text-lg md:text-xl font-semibold leading-tight">
-                        Treppan Tower is a serene sanctuary, located in Jumeirah Village Triangle. It creates a home where families and communities can truly flourish.
+                        {overviewData.welcomeLine1}
                       </p>
                       <div className="my-3 w-12 h-0.5 bg-white/10 rounded" />
                       <p className="text-sm md:text-base text-white/80 leading-relaxed">
-                        The lobby welcomes residents with greenery and a gentle, refreshing breeze. Sunlight illuminates polished textures, crafting warmth, elegance, and calm serenity.
+                        {overviewData.welcomeLine2}
                       </p>
                     </div>
                   </div>
@@ -134,10 +146,10 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
                 <span className="text-xs font-bold text-[#334058] uppercase tracking-wider">Welcome</span>
               </div>
               <p className="text-white/90 text-sm sm:text-base leading-relaxed pt-2">
-                Treppan Tower is a serene sanctuary, located in Jumeirah Village Triangle. It creates a home where families and communities can truly flourish.
+                {overviewData.welcomeLine1}
               </p>
               <p className="text-white/80 text-sm sm:text-base leading-relaxed mt-3">
-                The lobby welcomes residents with greenery and a gentle, refreshing breeze. Sunlight illuminates polished textures, crafting warmth, elegance, and calm serenity.
+                {overviewData.welcomeLine2}
               </p>
             </div>
           </div>
@@ -151,7 +163,7 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
                   <Droplets className="w-7 h-7 text-white" />
                 </div>
                 <p className="text-gray-700 leading-relaxed text-base sm:text-lg">
-                  Homes are thoughtfully designed to nurture well-being and effortless living. Smart features, sustainable systems, and wellness amenities ensure care in every detail.
+                  {overviewData.descriptionCard1}
                 </p>
               </div>
             </div>
@@ -163,7 +175,7 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
                   <TreePalm className="w-7 h-7 text-white" />
                 </div>
                 <p className="text-gray-700 leading-relaxed text-base sm:text-lg">
-                  Spacious apartments and sky villas offer breathtaking views and private gardens. Treppan Tower fosters a connected, vibrant community, where life feels complete.
+                  {overviewData.descriptionCard2}
                 </p>
               </div>
             </div>
@@ -173,7 +185,7 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
           <div className={`mb-16 md:mb-20 transition-all duration-1000 delay-400 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
             <h3 className="text-xl sm:text-2xl font-bold text-center mb-10 text-[#334058]">
               <span className="relative inline-block">
-                Experience Exceptional Living
+                {overviewData.featuresTitle}
                 <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#DAAA97] to-transparent rounded-full" />
               </span>
             </h3>
@@ -191,7 +203,7 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
                   {/* Icon Container */}
                   <div className="relative mb-4">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FAF6F3] to-[#F3ECE6] flex items-center justify-center group-hover:scale-105 transition-all duration-300 ring-1 ring-[#DAAA97]/10">
-                      <feature.icon className="w-8 h-8 text-[#9b7a58] transition-colors duration-300" />
+                    <feature.icon className="w-8 h-8 text-[#9b7a58] transition-colors duration-300" />
                     </div>
                     <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#DAAA97] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-ping" />
                   </div>
@@ -222,12 +234,12 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
                 <div className="text-center sm:text-left">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#DAAA97]/20 border border-[#DAAA97]/30 mb-3">
                     <div className="w-2 h-2 rounded-full bg-[#DAAA97] animate-pulse" />
-                    <p className="text-xs text-[#DAAA97] uppercase tracking-[0.2em] font-bold">Starting From</p>
+                    <p className="text-xs text-[#DAAA97] uppercase tracking-[0.2em] font-bold">{overviewData.startingFromLabel}</p>
                   </div>
                   <div className="flex items-baseline gap-2 justify-center sm:justify-start">
                     <span className="text-4xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#DAAA97] to-white animate-shimmer" style={{ backgroundSize: '200% auto', animationDuration: '12s' }}>{price}</span>
                   </div>
-                  <p className="text-white/60 text-sm mt-2">Premium Residences</p>
+                  <p className="text-white/60 text-sm mt-2">{overviewData.priceCaption}</p>
                 </div>
 
                 {/* <DownloadBrochureModal pdfUrl="/Treppan-Serenique-Brochure.pdf">
@@ -239,7 +251,7 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
                 </DownloadBrochureModal> */}
                 <Modal
                   title="Download Brochure"
-                  pdfUrl="/Treppan-Tower-Brochure.pdf"
+                  pdfUrl={overviewData.brochurePdf || defaultTowerOverviewContent.brochurePdf}
                 />
               </div>
             </div>
@@ -261,8 +273,8 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
                   <Sparkles className="w-7 h-7 text-[#DAAA97]" />
                 </div>
                 <div>
-                  <p className="text-[#DAAA97]/80 text-sm uppercase tracking-widest mb-1">Flexible Payment</p>
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">60/40 Post Handover Plan</h3>
+                  <p className="text-[#DAAA97]/80 text-sm uppercase tracking-widest mb-1">{overviewData.paymentPlanEyebrow}</p>
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">{overviewData.paymentPlanTitle}</h3>
                 </div>
               </div>
 
@@ -270,10 +282,10 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
               <div className="flex items-center gap-4 sm:gap-8">
                 <div className="text-center px-6 sm:px-8 py-4 sm:py-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-xl hover:bg-white/15 hover:scale-105 transition-all duration-300">
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-4xl sm:text-5xl font-black bg-gradient-to-b from-[#DAAA97] to-[#c99b86] bg-clip-text text-transparent">60</span>
+                    <span className="text-4xl sm:text-5xl font-black bg-gradient-to-b from-[#DAAA97] to-[#c99b86] bg-clip-text text-transparent">{overviewData.paymentPlanFirstValue}</span>
                     <span className="text-xl text-[#DAAA97] font-bold">%</span>
                   </div>
-                  <p className="text-white/70 text-xs sm:text-sm font-medium mt-2">During Construction</p>
+                  <p className="text-white/70 text-xs sm:text-sm font-medium mt-2">{overviewData.paymentPlanFirstLabel}</p>
                 </div>
 
                 <div className="flex flex-col items-center gap-2">
@@ -286,10 +298,10 @@ export function Overview({ isGlobalPage }: { isGlobalPage?: boolean }) {
 
                 <div className="text-center px-6 sm:px-8 py-4 sm:py-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-xl hover:bg-white/15 hover:scale-105 transition-all duration-300">
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-4xl sm:text-5xl font-black bg-gradient-to-b from-[#DAAA97] to-[#c99b86] bg-clip-text text-transparent">40</span>
+                    <span className="text-4xl sm:text-5xl font-black bg-gradient-to-b from-[#DAAA97] to-[#c99b86] bg-clip-text text-transparent">{overviewData.paymentPlanSecondValue}</span>
                     <span className="text-xl text-[#DAAA97] font-bold">%</span>
                   </div>
-                  <p className="text-white/70 text-xs sm:text-sm font-medium mt-2">Post Handover</p>
+                  <p className="text-white/70 text-xs sm:text-sm font-medium mt-2">{overviewData.paymentPlanSecondLabel}</p>
                 </div>
               </div>
             </div>

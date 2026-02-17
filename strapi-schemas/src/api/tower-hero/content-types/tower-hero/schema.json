@@ -1,0 +1,42 @@
+{
+  "kind": "singleType",
+  "collectionName": "tower_heroes",
+  "info": {
+    "singularName": "tower-hero",
+    "pluralName": "tower-heroes",
+    "displayName": "Tower Hero",
+    "description": "Hero section content for /treppan-tower"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Treppan Tower"
+    },
+    "subtitle": {
+      "type": "string",
+      "required": true,
+      "default": "Step Inside A Tranquil Retreat in the Heart of JVT"
+    },
+    "backgroundImage": {
+      "type": "string",
+      "required": true,
+      "default": "/treppantower-hero-banner.jpg"
+    },
+    "brochurePdf": {
+      "type": "string",
+      "required": true,
+      "default": "/Treppan-Tower-Brochure.pdf"
+    },
+    "stats": {
+      "type": "component",
+      "component": "shared.tower-hero-stat",
+      "repeatable": true,
+      "required": true
+    }
+  }
+}

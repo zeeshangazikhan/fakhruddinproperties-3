@@ -4,7 +4,17 @@ import { Plus } from "lucide-react"
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 
-export function Amenities() {
+interface AmenitiesProps {
+  tagline?: string
+  heading?: string
+  amenities?: { name: string; icon?: string }[]
+}
+
+export function Amenities({
+  tagline = "Features & Amenities",
+  heading = "40+ Amenities for Wellness, Comfort and Ease",
+  amenities: amenitiesProp,
+}: AmenitiesProps) {
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLDivElement>(null)
 
@@ -119,7 +129,7 @@ export function Amenities() {
         >
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DAAA97]/15 border border-[#DAAA97]/30 mb-6 backdrop-blur-sm">
             <div className="w-1.5 h-1.5 rounded-full bg-[#DAAA97] animate-pulse" />
-            <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">Features & Amenities</span>
+            <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">{tagline}</span>
           </div>
         </div>
 
@@ -127,12 +137,12 @@ export function Amenities() {
           <h2
             className={`text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-16 leading-tight transition-all duration-1000 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
           >
-            <span className="text-white">40+ Amenities for Wellness, Comfort and Ease</span>
+            <span className="text-white">{heading}</span>
           </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 max-w-6xl mx-auto">
             {/* Amenities List */}
-            {amenitiesList.map((amenity, index) => (
+            {(amenitiesProp ?? amenitiesList.map(a => ({ name: a, icon: `/New Icons/${getAmenityIcon(a)}` }))).map((amenity, index) => (
               <div
                 key={index}
                 className={`group relative p-6 rounded-[4px] hover:bg-white/10 border border-white/10 hover:border-[#DAAA97]/50 cursor-pointer transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-[#DAAA97]/20 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -143,15 +153,15 @@ export function Amenities() {
                 <div className="relative flex items-center gap-4">
                   <div className="p-2 rounded-[4px] bg-[#DAAA97]/10 group-hover:bg-[#DAAA97]/20 transition-colors duration-300 flex items-center justify-center">
                     <Image
-                      src={`/New Icons/${getAmenityIcon(amenity)}`}
-                      alt={amenity + " icon"}
+                      src={amenity.icon || "/New Icons/Icons_png-07.svg"}
+                      alt={amenity.name + " icon"}
                       width={28}
                       height={28}
                       className="group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>
                   <span className="text-white/90 group-hover:text-white font-medium transition-colors duration-300">
-                    {amenity}
+                    {amenity.name}
                   </span>
                 </div>
               </div>

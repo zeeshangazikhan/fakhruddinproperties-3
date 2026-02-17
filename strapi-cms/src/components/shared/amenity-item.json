@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_shared_amenity_items",
+  "info": { "displayName": "Amenity Item", "icon": "apps", "description": "Amenity name with associated icon" },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "icon": { "type": "string" },
+    "iconFile": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

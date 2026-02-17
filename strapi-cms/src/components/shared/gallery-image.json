@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_gallery_images",
+  "info": { "displayName": "Gallery Image", "icon": "picture", "description": "Image with alt text for gallery/visual tour" },
+  "attributes": {
+    "alt": { "type": "string", "required": true },
+    "title": { "type": "string" },
+    "src": { "type": "string" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "subtitle": { "type": "string" },
+    "description": { "type": "string" },
+    "category": { "type": "string" }
+  }
+}

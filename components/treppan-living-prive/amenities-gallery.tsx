@@ -5,7 +5,21 @@ import Image from "next/image"
 import { ChevronLeft, ChevronRight, Play, Pause, Maximize2 } from "lucide-react"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 
-const amenitiesImages = [
+interface AmenitiesGalleryProps {
+  tagline?: string
+  heading?: string
+  subheading?: string
+  images?: any[]
+}
+
+interface AmenitiesImage {
+  src: string
+  title: string
+  subtitle: string
+  description: string
+}
+
+const defaultAmenitiesImages: AmenitiesImage[] = [
   { src: "/treppan-living-prive-images/exterior/AquaGym.webp", title: "Aqua Gym", subtitle: "Wellness", description: "State-of-the-art underwater fitness experience" },
   { src: "/treppan-living-prive-images/exterior/Pool01.webp", title: "Infinity Pool", subtitle: "Relaxation", description: "Stunning poolside luxury with panoramic views" },
   { src: "/treppan-living-prive-images/exterior/Pool02.webp", title: "Resort Pool", subtitle: "Leisure", description: "Crystal clear waters for ultimate refreshment" },
@@ -23,7 +37,8 @@ const amenitiesImages = [
   { src: "/treppan-living-prive-images/exterior/Interior_Pool_View.webp", title: "Indoor Oasis", subtitle: "Serenity", description: "Serene indoor aquatic escape" },
 ]
 
-export function AmenitiesGallery() {
+export function AmenitiesGallery({ tagline = "Premium Living", heading = "Amenities", subheading, images }: AmenitiesGalleryProps) {
+  const amenitiesImages = images && images.length > 0 ? images : defaultAmenitiesImages
   const [isVisible, setIsVisible] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
@@ -108,14 +123,14 @@ export function AmenitiesGallery() {
         <div className={`text-center mb-12 md:mb-16 lg:mb-20 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DAAA97]/10 border border-[#DAAA97]/20 mb-6">
             <div className="w-1.5 h-1.5 rounded-full bg-[#DAAA97] animate-pulse" />
-            <span className="text-xs sm:text-sm font-medium text-[#DAAA97] uppercase tracking-[0.2em]">Premium Living</span>
+            <span className="text-xs sm:text-sm font-medium text-[#DAAA97] uppercase tracking-[0.2em]">{tagline}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
-            Amenities
+            {heading}
           </h2>
           <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#DAAA97] to-transparent mx-auto mb-6" />
           <p className="max-w-2xl mx-auto text-white/50 text-sm md:text-base leading-relaxed">
-            The unity of innovative technologies and natural motifs in the modern architecture
+            {subheading}
           </p>
         </div>
 

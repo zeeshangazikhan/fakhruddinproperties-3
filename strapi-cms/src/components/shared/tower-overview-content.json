@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_shared_tower_overview_contents",
+  "info": { "displayName": "Tower Overview Content", "description": "Overview section content for Treppan Tower", "icon": "information" },
+  "options": {},
+  "attributes": {
+    "sectionTitle": { "type": "string", "required": true, "default": "A Haven of Curated Urban Living" },
+    "heroImage": { "type": "string", "default": "/treppan-tower-overview.webp" },
+    "heroImageFile": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "welcomeLine1": { "type": "text" },
+    "welcomeLine2": { "type": "text" },
+    "descriptionCard1": { "type": "text" },
+    "descriptionCard2": { "type": "text" },
+    "featuresTitle": { "type": "string", "default": "Experience Exceptional Living" },
+    "features": { "type": "component", "repeatable": true, "component": "shared.tower-feature" },
+    "startingFromLabel": { "type": "string", "default": "Starting From" },
+    "startingPrice": { "type": "string", "default": "AED 1.15M" },
+    "startingPriceGlobal": { "type": "string", "default": "$ 313K" },
+    "priceCaption": { "type": "string", "default": "Premium Residences" },
+    "brochurePdf": { "type": "string", "default": "/Treppan-Tower-Brochure.pdf" },
+    "brochurePdfFile": { "type": "media", "multiple": false, "allowedTypes": ["files", "images"] },
+    "paymentPlanEyebrow": { "type": "string", "default": "Flexible Payment" },
+    "paymentPlanTitle": { "type": "string", "default": "60/40 Post Handover Plan" },
+    "paymentPlanFirstValue": { "type": "string", "default": "60" },
+    "paymentPlanFirstLabel": { "type": "string", "default": "During Construction" },
+    "paymentPlanSecondValue": { "type": "string", "default": "40" },
+    "paymentPlanSecondLabel": { "type": "string", "default": "Post Handover" }
+  }
+}

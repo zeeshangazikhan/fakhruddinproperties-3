@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shared_tower_hero_contents",
+  "info": { "displayName": "Tower Hero Content", "description": "Hero section content for Treppan Tower", "icon": "star" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true, "default": "Treppan Tower" },
+    "subtitle": { "type": "text", "required": true },
+    "backgroundImage": { "type": "string", "default": "/treppantower-hero-banner.jpg" },
+    "backgroundImageFile": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "brochurePdf": { "type": "string", "default": "/Treppan-Tower-Brochure.pdf" },
+    "brochurePdfFile": { "type": "media", "multiple": false, "allowedTypes": ["files", "images"] },
+    "stats": { "type": "component", "repeatable": true, "component": "shared.stat-item" }
+  }
+}

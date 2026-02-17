@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_shared_location_items",
+  "info": { "displayName": "Location Item", "icon": "pinMap", "description": "Location point with name, time, distance and icon" },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "time": { "type": "string", "required": true },
+    "distance": { "type": "string", "required": true },
+    "icon": { "type": "string" },
+    "iconFile": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "category": { "type": "enumeration", "enum": ["landmark", "amenity", "transport"], "default": "landmark" }
+  }
+}

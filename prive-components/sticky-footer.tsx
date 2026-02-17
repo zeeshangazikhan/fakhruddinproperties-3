@@ -1,4 +1,3 @@
-
 "use client";
 import '../styles/sticky-footer-custom.css';
 
@@ -8,11 +7,34 @@ import { RegisterInterestModal } from './form-modals/register-interest-modal';
 import { usePathname } from 'next/navigation';
 import { Modal } from './form-modals/common-form-modal';
 
-export default function StickyFooter() {
+interface StickyFooterItem {
+  line1: string;
+  line2: string;
+}
+
+interface StickyFooterProps {
+  items?: StickyFooterItem[];
+  whatsappUrl?: string;
+  phoneUrl?: string;
+}
+
+export default function StickyFooter({ items, whatsappUrl, phoneUrl }: StickyFooterProps) {
   const pathname = usePathname();
+
+  const waUrl = whatsappUrl || "https://wa.me/9718005253";
+  const callUrl = phoneUrl || "tel:+9718005253";
 
   // Always show the sticky footer, even at the top (hero section)
   const showFooter = true;
+
+  // Default items for Prive if none provided
+  const defaultItems = [
+    { line1: "1, 2 & 4 BR", line2: "Wellness Residences" },
+    { line1: "Smart Home", line2: "Technology Enabled" },
+    { line1: "Resort Living", line2: "Lifestyle Experience" }
+  ];
+
+  const displayItems = items && items.length > 0 ? items : defaultItems;
 
   return (
     <footer
@@ -26,7 +48,7 @@ export default function StickyFooter() {
           className="flex flex-col items-center gap-3 md:gap-4 bg-[#18294a] px-1.5 py-2 md:px-2 md:py-4 rounded-l-2xl shadow-lg"
         >
           <a
-            href="https://wa.me/9718005253"
+            href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 mb-1"
@@ -35,7 +57,7 @@ export default function StickyFooter() {
             <FaWhatsapp size={26} className="text-[#eac2b1] md:text-[30px]" />
           </a>
           <a
-            href="tel:+9718005253"
+            href={callUrl}
             className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 mb-1"
             aria-label="Call us"
           >
@@ -46,7 +68,7 @@ export default function StickyFooter() {
       {/* Desktop (lg+) full footer with boxed layout */}
       <div className="hidden lg:block">
         <div className="container mx-auto px-12 flex flex-row items-center justify-between gap-2 w-full">
-          <div className="flex items-center gap-12 flex-1 justify-start flex-wrap min-w-0">
+          <div className="flex items-center gap-12 flex-1 justify-start flex-wrap">
             <div className="flex items-center mr-12 min-w-[180px]">
               <img
                 src="/fakhruddin-logo.webp"
@@ -55,18 +77,12 @@ export default function StickyFooter() {
                 style={{ maxWidth: '260px' }}
               />
             </div>
-            <div className="flex flex-col leading-tight">
-              <span className="text-base sticky-footer-text"> <b>1, 2 & 4 BR </b> Wellness </span>
-              <span className="font-normal text-base sticky-footer-text">Residences</span>
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="font-normal text-base sticky-footer-text">Smart Home</span>
-              <span className="font-bold text-base sticky-footer-text">Technology Enabled</span>
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="font-bold text-base sticky-footer-text"><b>Resort Living</b></span>
-              <span className="font-normal text-base sticky-footer-text">Lifestyle Experience</span>
-            </div>
+            {displayItems.map((item, idx) => (
+              <div key={idx} className="flex flex-col leading-tight">
+                <span className="text-base sticky-footer-text font-bold">{item.line1}</span>
+                <span className="text-base sticky-footer-text font-normal">{item.line2}</span>
+              </div>
+            ))}
           </div>
           {/* <RegisterInterestModal>
             <button className="bg-white text-[#10616C] font-bold px-6 py-3 rounded-none shadow-none border-none min-w-[180px] text-base whitespace-nowrap ml-4 sticky-footer-button">REGISTER INTEREST</button>

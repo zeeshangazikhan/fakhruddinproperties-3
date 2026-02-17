@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_tower_hero_stats",
+  "info": {
+    "displayName": "Tower Hero Stat",
+    "description": "Stat item shown in Treppan Tower hero"
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

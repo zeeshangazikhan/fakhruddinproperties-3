@@ -107,6 +107,21 @@ export function EOIForm({ content }: EOIFormProps) {
   // Use unitNumberOptions from Strapi or fallback
   const unitNumbers = eoiData.unitNumberOptions?.map(o => o.label) || ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
 
+  const orderedSections = [...(eoiData.formSections || [])].sort((a, b) => (a.order || 0) - (b.order || 0))
+  const getSectionCopy = (index: number, fallbackTitle: string, fallbackSubtitle: string) => {
+    const section = orderedSections[index]
+    return {
+      title: section?.title || fallbackTitle,
+      subtitle: section?.subtitle || fallbackSubtitle,
+    }
+  }
+
+  const section1Copy = getSectionCopy(0, "Interested Party", "Primary applicant details")
+  const section2Copy = getSectionCopy(1, "Unit Preferences", "Select your preferred options")
+  const section3Copy = getSectionCopy(2, "EOI Value", "Expression of Interest deposit amount")
+  const section4Copy = getSectionCopy(3, "Fakhruddin Sales Manager", "Select your assigned sales manager")
+  const section5Copy = getSectionCopy(4, "Agency Information", "If applicable, provide agency details")
+
   const handleFileUpload = (
     e: React.ChangeEvent<HTMLInputElement>,
     setFile: (file: File | null) => void,
@@ -267,8 +282,8 @@ export function EOIForm({ content }: EOIFormProps) {
                       <User className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-white">1. Interested Party</h3>
-                      <p className="text-white/70 text-sm">Primary applicant details</p>
+                      <h3 className="text-lg sm:text-xl font-bold text-white">1. {section1Copy.title}</h3>
+                      <p className="text-white/70 text-sm">{section1Copy.subtitle}</p>
                     </div>
                   </div>
                 </div>
@@ -441,8 +456,8 @@ export function EOIForm({ content }: EOIFormProps) {
                       <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-white">2. Unit Preferences</h3>
-                      <p className="text-white/80 text-sm">Select your preferred options</p>
+                      <h3 className="text-lg sm:text-xl font-bold text-white">2. {section2Copy.title}</h3>
+                      <p className="text-white/80 text-sm">{section2Copy.subtitle}</p>
                     </div>
                   </div>
                 </div>
@@ -504,8 +519,8 @@ export function EOIForm({ content }: EOIFormProps) {
                       <DollarSign className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-white">3. EOI Value</h3>
-                      <p className="text-white/70 text-sm">Expression of Interest deposit amount</p>
+                      <h3 className="text-lg sm:text-xl font-bold text-white">3. {section3Copy.title}</h3>
+                      <p className="text-white/70 text-sm">{section3Copy.subtitle}</p>
                     </div>
                   </div>
                 </div>
@@ -538,8 +553,8 @@ export function EOIForm({ content }: EOIFormProps) {
                       <Users className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-white">4. Fakhruddin Sales Manager</h3>
-                      <p className="text-white/80 text-sm">Select your assigned sales manager</p>
+                      <h3 className="text-lg sm:text-xl font-bold text-white">4. {section4Copy.title}</h3>
+                      <p className="text-white/80 text-sm">{section4Copy.subtitle}</p>
                     </div>
                   </div>
                 </div>
@@ -571,8 +586,8 @@ export function EOIForm({ content }: EOIFormProps) {
                       <Briefcase className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-white">5. Agency Information <span className="text-white/60 font-normal">(Optional)</span></h3>
-                      <p className="text-white/70 text-sm">If applicable, provide agency details</p>
+                      <h3 className="text-lg sm:text-xl font-bold text-white">5. {section5Copy.title} <span className="text-white/60 font-normal">(Optional)</span></h3>
+                      <p className="text-white/70 text-sm">{section5Copy.subtitle}</p>
                     </div>
                   </div>
                 </div>
@@ -695,19 +710,13 @@ export function EOIForm({ content }: EOIFormProps) {
                 
                 <div className="p-6 sm:p-8">
                   <div className="bg-gray-50 rounded-2xl p-4 sm:p-6 max-h-64 overflow-y-auto text-gray-600 text-sm leading-relaxed space-y-4 mb-6">
-                    <p>The Developer has called any interested person/s or company (the "Interested Party") to reserve and later purchase some of the proposed properties within the Project, the parties will then proceed to a formal booking form/sale and purchase agreement. The full terms and conditions for the purchase and ownership of the Property will be contained in the sale and purchase agreement with related documents as may be required under relevant Dubai laws (together the "SPA"). The SPA will contain (or be subject to) usual rights and obligations.</p>
-                    
-                    <p>The information mentioned above is not an offer or a contract and does not constitute an interest in land. The purpose of this EOI is to provide the Developer's customers with an opportunity to express an interest within the Project prior to the official launch.</p>
-                    
-                    <p>The completion and submission of this EOI (and the EOI Amount) in no way obligates the Developer to sell the Property to the Purchaser.</p>
-                    
-                    <p>The Developer reserves the right to negotiate with only those interested parties that the Developer determines in its sole discretion. The Developer reserves the right to amend or cancel this EOI at any time prior to entering into a formal booking form/SPA without the requirement for a court order and/or any other formality. In the event that this EOI is cancelled by the Developer, the cheque for the EOI Amount shall be returned to the Interested Party as soon as reasonably practicable.</p>
-                    
-                    <p>The Interested Party reserves the right to cancel this EOI at any time prior to entering into a formal booking form/SPA without the requirement for a court order and/or any other formality. In the event that this EOI is cancelled by the Interested Party, the cheque for the EOI Amount shall be returned to the Interested Party as soon as reasonably practicable.</p>
-                    
-                    <p>The EOI Amount is provided to confirm the Interested Party's interest in the Property only and is not intended to be used to complete or fund the Project.</p>
-                    
-                    <p>This EOI is personal to the Interested Party and is not assignable or transferable and the Interested Party may not at any time assign its rights and obligations under this EOI to any third party without the express written consent of the Developer.</p>
+                    {(eoiData.termsAndConditions || "")
+                      .split("\n\n")
+                      .map((paragraph) => paragraph.trim())
+                      .filter(Boolean)
+                      .map((paragraph, index) => (
+                        <p key={index}>{paragraph}</p>
+                      ))}
                   </div>
 
                   <div className="flex items-start gap-3">

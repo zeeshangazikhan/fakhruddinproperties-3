@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_shared_dropdown_options",
+  "info": {
+    "displayName": "Dropdown Option",
+    "description": "Option for select dropdown"
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "isDefault": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

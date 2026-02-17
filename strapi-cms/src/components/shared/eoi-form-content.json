@@ -1,0 +1,70 @@
+{
+  "collectionName": "components_shared_eoi_form_contents",
+  "info": {
+    "displayName": "EOI Form Content",
+    "description": "Expression of Interest form content and settings",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "required": true,
+      "default": "Expression of Interest Form"
+    },
+    "depositAmount": {
+      "type": "string",
+      "required": true,
+      "default": "AED 50,000 (Fifty Thousand Dirhams)"
+    },
+    "depositDescription": {
+      "type": "text"
+    },
+    "developerInfo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.developer-info"
+    },
+    "eoiSteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.eoi-step"
+    },
+    "processDescription": {
+      "type": "text",
+      "required": true
+    },
+    "unitAllocationNote": {
+      "type": "text",
+      "required": true
+    },
+    "refundNote": {
+      "type": "text",
+      "required": true
+    },
+    "termsAndConditions": {
+      "type": "richtext",
+      "required": true
+    },
+    "downPaymentOptions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.dropdown-option"
+    },
+    "unitNumberOptions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.dropdown-option"
+    },
+    "salesManagers": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.sales-manager"
+    },
+    "formSections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.form-section"
+    }
+  }
+}

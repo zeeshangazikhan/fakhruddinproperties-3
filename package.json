@@ -9,7 +9,8 @@
     "dev": "next dev",
     "lint": "eslint .",
     "start": "next start",
-    "export": "next build && next export"
+    "export": "next build && next export",
+    "strapi:seed:3-pages": "npx tsx scripts/prive-scripts/setup-strapi-3-pages.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

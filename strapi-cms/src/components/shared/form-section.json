@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_shared_form_sections",
+  "info": {
+    "displayName": "Form Section",
+    "description": "EOI form section metadata"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "user",
+        "building",
+        "dollar",
+        "users",
+        "briefcase",
+        "file"
+      ],
+      "default": "user"
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    },
+    "isOptional": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

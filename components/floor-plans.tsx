@@ -7,33 +7,28 @@ import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight, Download, Sparkles, Ruler, Home } from "lucide-react"
 import { DownloadFloorPlanModal } from "@/components/download-floorplan-modal"
 
-export function FloorPlans() {
-  const [activeTab, setActiveTab] = useState<"1bedroom" | "2bedroom" | "3bedroom">("1bedroom")
+interface FloorPlansProps {
+  heading?: string;
+  description?: string;
+  tabs?: { label: string; typeName?: string; area?: string; images?: string[] | string }[];
+}
+
+export function FloorPlans({ heading, description, tabs: tabsProp }: FloorPlansProps) {
+  const defaultTabs = [
+    { label: "1 Bedroom", typeName: "1 Bedroom", area: "628 - 1,165 sq. ft.", images: ["/treppan-tower-1-bed-1.webp", "/treppan-tower-1-bed-2.webp", "/treppan-tower-1-bed-3.webp", "/treppan-tower-1-bed-4.webp", "/treppan-tower-1-bed-5.webp"] },
+    { label: "2 Bedroom", typeName: "2 Bedroom", area: "1,028 - 1,571 sq. ft.", images: ["/treppan-tower-2-bed-1.webp", "/treppan-tower-2-bed-2.webp", "/treppan-tower-2-bed-3.webp", "/treppan-tower-2-bed-4.webp"] },
+    { label: "3 Bedroom", typeName: "3 Bedroom Skyvilla", area: "2,640 - 2,915 sq. ft.", images: ["/treppan-tower-3-bed-1.webp", "/treppan-tower-3-bed-2.webp", "/treppan-tower-3-bed-3.webp", "/treppan-tower-3-bed-4.webp"] },
+  ]
+
+  const floorTabs = (tabsProp?.length ? tabsProp : defaultTabs).map(tab => ({
+    ...tab,
+    images: Array.isArray(tab.images) ? tab.images : (typeof tab.images === "string" ? JSON.parse(tab.images) : []),
+  }))
+
+  const [activeTabIndex, setActiveTabIndex] = useState(0)
   const [currentIndex, setCurrentIndex] = useState(0)
 
-  const floorPlans2Bed = [
-    "/treppan-tower-2-bed-1.webp",
-    "/treppan-tower-2-bed-2.webp",
-    "/treppan-tower-2-bed-3.webp",
-    "/treppan-tower-2-bed-4.webp",
-  ];
-
-  const floorPlans3Bed = [
-    "/treppan-tower-3-bed-1.webp",
-    "/treppan-tower-3-bed-2.webp",
-    "/treppan-tower-3-bed-3.webp",
-    "/treppan-tower-3-bed-4.webp",
-  ];
-
-  const floorPlans1Bed = [
-    "/treppan-tower-1-bed-1.webp",
-    "/treppan-tower-1-bed-2.webp",
-    "/treppan-tower-1-bed-3.webp",
-    "/treppan-tower-1-bed-4.webp",
-    "/treppan-tower-1-bed-5.webp",
-  ];
-
-  const plans = activeTab === "1bedroom" ? floorPlans1Bed : activeTab === "2bedroom" ? floorPlans2Bed : floorPlans3Bed
+  const plans: string[] = floorTabs[activeTabIndex]?.images || []
 
   // Modal state for lightbox
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -47,8 +42,8 @@ export function FloorPlans() {
   const nextLightbox = () => setLightboxIndex((prev) => (prev + 1) % plans.length)
   const prevLightbox = () => setLightboxIndex((prev) => (prev - 1 + plans.length) % plans.length)
 
-  const handleTabChange = (tab: "1bedroom" | "2bedroom" | "3bedroom") => {
-    setActiveTab(tab)
+  const handleTabChange = (index: number) => {
+    setActiveTabIndex(index)
     setCurrentIndex(0)
   }
 
@@ -71,35 +66,24 @@ export function FloorPlans() {
         </div> */}
 
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-center mb-4 sm:mb-6 leading-tight text-[#334058] px-4">
-          Discover the Floor Plans
+          {heading || "Discover the Floor Plans"}
         </h2>
 
         <p className="text-center text-gray-600 mb-8 sm:mb-12 md:mb-16 max-w-3xl mx-auto text-sm sm:text-base md:text-lg px-4">
-          1–3 bedroom residences that prioritise light, circulation and flexible living.
+          {description || "1–3 bedroom residences that prioritise light, circulation and flexible living."}
         </p>
 
         <div className="flex justify-center gap-2 sm:gap-3 md:gap-4 mb-8 sm:mb-12 md:mb-16 px-4">
-          <Button
-            onClick={() => handleTabChange("1bedroom")}
-            variant={activeTab === "1bedroom" ? "default" : "outline"}
-            className={`px-6 sm:px-8 md:px-12 py-3 sm:py-4 md:py-5 text-sm sm:text-base md:text-lg font-semibold rounded-lg transition-all duration-400 ${activeTab === "1bedroom" ? "bg-gradient-to-r from-[#DAAA97] to-[#c99a87] text-white shadow-lg scale-105" : "bg-white/10 border border-white/12 text-gray-700/90 backdrop-blur-sm shadow-sm hover:shadow-md hover:bg-white/20"}`}
-          >
-            1 Bedroom
-          </Button>
-          <Button
-            onClick={() => handleTabChange("2bedroom")}
-            variant={activeTab === "2bedroom" ? "default" : "outline"}
-            className={`px-6 sm:px-8 md:px-12 py-3 sm:py-4 md:py-5 text-sm sm:text-base md:text-lg font-semibold rounded-lg transition-all duration-400 ${activeTab === "2bedroom" ? "bg-gradient-to-r from-[#DAAA97] to-[#c99a87] text-white shadow-lg scale-105" : "bg-white/10 border border-white/12 text-gray-700/90 backdrop-blur-sm shadow-sm hover:shadow-md hover:bg-white/20"}`}
-          >
-            2 Bedroom
-          </Button>
-          <Button
-            onClick={() => handleTabChange("3bedroom")}
-            variant={activeTab === "3bedroom" ? "default" : "outline"}
-            className={`px-6 sm:px-8 md:px-12 py-3 sm:py-4 md:py-5 text-sm sm:text-base md:text-lg font-semibold rounded-lg transition-all duration-400 ${activeTab === "3bedroom" ? "bg-gradient-to-r from-[#DAAA97] to-[#c99a87] text-white shadow-lg scale-105" : "bg-white/10 border border-white/12 text-gray-700/90 backdrop-blur-sm shadow-sm hover:shadow-md hover:bg-white/20"}`}
-          >
-            3 Bedroom
-          </Button>
+          {floorTabs.map((tab, idx) => (
+            <Button
+              key={idx}
+              onClick={() => handleTabChange(idx)}
+              variant={activeTabIndex === idx ? "default" : "outline"}
+              className={`px-6 sm:px-8 md:px-12 py-3 sm:py-4 md:py-5 text-sm sm:text-base md:text-lg font-semibold rounded-lg transition-all duration-400 ${activeTabIndex === idx ? "bg-gradient-to-r from-[#DAAA97] to-[#c99a87] text-white shadow-lg scale-105" : "bg-white/10 border border-white/12 text-gray-700/90 backdrop-blur-sm shadow-sm hover:shadow-md hover:bg-white/20"}`}
+            >
+              {tab.label}
+            </Button>
+          ))}
         </div>
 
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 lg:gap-16 items-start px-4">
@@ -225,18 +209,12 @@ export function FloorPlans() {
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-100">
-                    <tr>
-                      <td className="py-3 sm:py-4 md:py-5 font-semibold text-gray-800">1 Bedroom</td>
-                      <td className="py-3 sm:py-4 md:py-5 text-gray-600">628 - 1,165 sq. ft.</td>
+                    {floorTabs.map((tab, idx) => (
+                    <tr key={idx}>
+                      <td className="py-3 sm:py-4 md:py-5 font-semibold text-gray-800">{tab.typeName || tab.label}</td>
+                      <td className="py-3 sm:py-4 md:py-5 text-gray-600">{tab.area}</td>
                     </tr>
-                    <tr>
-                      <td className="py-3 sm:py-4 md:py-5 font-semibold text-gray-800">2 Bedroom</td>
-                      <td className="py-3 sm:py-4 md:py-5 text-gray-600">1,028 - 1,571 sq. ft.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 sm:py-4 md:py-5 font-semibold text-gray-800">3 Bedroom Skyvilla</td>
-                      <td className="py-3 sm:py-4 md:py-5 text-gray-600">2,640 - 2,915 sq. ft.</td>
-                    </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>

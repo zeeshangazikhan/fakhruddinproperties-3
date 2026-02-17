@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_shared_overview_contents",
+  "info": {
+    "displayName": "Overview Content",
+    "description": "Overview section content with unit details",
+    "icon": "home"
+  },
+  "options": {},
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "required": true,
+      "default": "Luxury Residences"
+    },
+    "totalUnitsLabel": {
+      "type": "string",
+      "required": true,
+      "default": "Total Available"
+    },
+    "totalUnits": {
+      "type": "integer",
+      "required": true,
+      "default": 65
+    },
+    "projectName": {
+      "type": "string",
+      "required": true,
+      "default": "Treppan Living Prive"
+    },
+    "units": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.unit-item"
+    }
+  }
+}

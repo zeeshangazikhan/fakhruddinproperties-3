@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_shared_tower_overview_features",
+  "info": {
+    "displayName": "Tower Overview Feature",
+    "description": "Feature card for Treppan Tower overview section"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "desc": {
+      "type": "text",
+      "required": true
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "Sparkles",
+        "Waves",
+        "TreePalm",
+        "Droplets",
+        "Wind",
+        "Brain",
+        "Zap",
+        "Home"
+      ],
+      "default": "Sparkles"
+    }
+  }
+}

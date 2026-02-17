@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_shared_hero_contents",
+  "info": {
+    "displayName": "Hero Content",
+    "description": "Hero section content for landing pages",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "tagline": {
+      "type": "string",
+      "required": true,
+      "default": "Luxury Living Experience"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Treppan Living Prive"
+    },
+    "subtitle": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "string",
+      "required": true,
+      "default": "Express Interest"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat-item"
+    }
+  }
+}

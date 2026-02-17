@@ -1,0 +1,108 @@
+{
+  "kind": "singleType",
+  "collectionName": "tower_overviews",
+  "info": {
+    "singularName": "tower-overview",
+    "pluralName": "tower-overviews",
+    "displayName": "Tower Overview",
+    "description": "Overview section content for /treppan-tower"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "required": true,
+      "default": "A Haven of Curated Urban Living"
+    },
+    "heroImage": {
+      "type": "string",
+      "required": true,
+      "default": "/treppan-tower-overview.webp"
+    },
+    "welcomeLine1": {
+      "type": "text",
+      "required": true
+    },
+    "welcomeLine2": {
+      "type": "text",
+      "required": true
+    },
+    "descriptionCard1": {
+      "type": "text",
+      "required": true
+    },
+    "descriptionCard2": {
+      "type": "text",
+      "required": true
+    },
+    "featuresTitle": {
+      "type": "string",
+      "required": true,
+      "default": "Experience Exceptional Living"
+    },
+    "features": {
+      "type": "component",
+      "component": "shared.tower-overview-feature",
+      "repeatable": true,
+      "required": true
+    },
+    "startingFromLabel": {
+      "type": "string",
+      "required": true,
+      "default": "Starting From"
+    },
+    "startingPrice": {
+      "type": "string",
+      "required": true,
+      "default": "AED 1.15M"
+    },
+    "startingPriceGlobal": {
+      "type": "string",
+      "required": false,
+      "default": "$ 313K"
+    },
+    "priceCaption": {
+      "type": "string",
+      "required": true,
+      "default": "Premium Residences"
+    },
+    "brochurePdf": {
+      "type": "string",
+      "required": true,
+      "default": "/Treppan-Tower-Brochure.pdf"
+    },
+    "paymentPlanEyebrow": {
+      "type": "string",
+      "required": true,
+      "default": "Flexible Payment"
+    },
+    "paymentPlanTitle": {
+      "type": "string",
+      "required": true,
+      "default": "60/40 Post Handover Plan"
+    },
+    "paymentPlanFirstValue": {
+      "type": "string",
+      "required": true,
+      "default": "60"
+    },
+    "paymentPlanFirstLabel": {
+      "type": "string",
+      "required": true,
+      "default": "During Construction"
+    },
+    "paymentPlanSecondValue": {
+      "type": "string",
+      "required": true,
+      "default": "40"
+    },
+    "paymentPlanSecondLabel": {
+      "type": "string",
+      "required": true,
+      "default": "Post Handover"
+    }
+  }
+}

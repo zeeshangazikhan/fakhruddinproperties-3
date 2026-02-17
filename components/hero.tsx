@@ -6,20 +6,22 @@ import { DownloadBrochureModal3 } from "@/components/download-brochure-modal3"
 import { useEffect, useState } from "react"
 import { Download, Send } from "lucide-react"
 import { Modal } from "./form-modals/common-form-modal"
+import {
+  TowerHeroContent,
+  defaultTowerHeroContent,
+  defaultTowerHeroGlobalStats,
+} from "@/lib/tower-strapi"
 
-export function Hero({ isGlobalPage }: { isGlobalPage?: boolean }) {
+export function Hero({ isGlobalPage, content }: { isGlobalPage?: boolean; content?: TowerHeroContent }) {
   const [isVisible, setIsVisible] = useState(false);
+  const heroData = content || defaultTowerHeroContent;
 
   // const [brochureOpen, setBrochureOpen] = useState(false);
-  const tabs = isGlobalPage ? [
-    { value: "14+", label: "Resort Amenities" },
-    { value: "$ 313K", label: "Premium Residences" },
-    { value: "1, 2 & 3 BR", label: "Fully furnished" },
-  ] : [
-    { value: "14+", label: "Resort Amenities" },
-    { value: "AED 1.15M", label: "Premium Residences" },
-    { value: "1, 2 & 3 BR", label: "Fully furnished" },
-  ];
+  const tabs = content
+    ? heroData.stats
+    : isGlobalPage
+      ? defaultTowerHeroGlobalStats
+      : defaultTowerHeroContent.stats;
 
   useEffect(() => {
     setIsVisible(true)
@@ -29,8 +31,8 @@ export function Hero({ isGlobalPage }: { isGlobalPage?: boolean }) {
     <section className="relative flex items-center justify-center overflow-hidden py-20 md:py-20 lg:py-0 lg:h-screen">
       <div
         className="absolute inset-0 bg-cover bg-[position:25%_center] md:bg-center transition-transform duration-12000 ease-out scale-110"
-        style={{
-          backgroundImage: "url('/treppantower-hero-banner.jpg')",
+          style={{
+          backgroundImage: `url('${heroData.backgroundImage || defaultTowerHeroContent.backgroundImage}')`,
           transform: isVisible ? "scale(1)" : "scale(1.2)",
         }}
       >
@@ -67,10 +69,10 @@ export function Hero({ isGlobalPage }: { isGlobalPage?: boolean }) {
 
         <div className="max-w-3xl mx-auto mb-8 sm:mb-10 animate-fade-in animation-delay-500">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
-            Treppan Tower
+            {heroData.title}
           </h1>
           <p className="text-lg sm:text-xl md:text-2xl text-white font-light leading-relaxed drop-shadow-lg">
-            Step Inside A Tranquil Retreat in the Heart of JVT
+            {heroData.subtitle}
           </p>
           <div className="w-16 sm:w-24 h-1 bg-linear-to-r from-transparent via-[#DAAA97] to-transparent mx-auto mt-4" />
         </div>
@@ -101,7 +103,7 @@ export function Hero({ isGlobalPage }: { isGlobalPage?: boolean }) {
           </ExpressInterestModal> */}
           <Modal
             title="Download Brochure"
-            pdfUrl="/Treppan-Tower-Brochure.pdf"
+            pdfUrl={heroData.brochurePdf || defaultTowerHeroContent.brochurePdf}
           />
           <Modal
             title="Express Interest"

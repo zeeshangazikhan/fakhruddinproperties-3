@@ -12,23 +12,40 @@ import {
   Wifi, 
   Coffee,
   UserCheck,
-  CheckCircle2
+  CheckCircle2,
+  type LucideIcon
 } from "lucide-react"
 
-const coreServices = [
-  { icon: Shield, title: "24/7 Security" },
-  { icon: Paintbrush, title: "Common Area Maintenance" },
-  { icon: SprayCan, title: "Common Area Housekeeping" },
-  { icon: Zap, title: "Utilities for Common Areas" },
-  { icon: File, title: "Property Insurance" },
-  { icon: Bell, title: "Residence Bellboy Services" },
-  { icon: Users, title: "General & Admin Support" },
-  { icon: Wifi, title: "Residence Lounge WiFi" },
-  { icon: Coffee, title: "Lobby Coffee Machine" },
-  { icon: UserCheck, title: "Clubhouse/Lounge Staff" },
+const iconMap: Record<string, LucideIcon> = {
+  Shield, Paintbrush, SprayCan, Zap, File, Bell, Users, Wifi, Coffee, UserCheck,
+}
+
+const defaultCoreServices = [
+  { icon: "Shield", title: "24/7 Security" },
+  { icon: "Paintbrush", title: "Common Area Maintenance" },
+  { icon: "SprayCan", title: "Common Area Housekeeping" },
+  { icon: "Zap", title: "Utilities for Common Areas" },
+  { icon: "File", title: "Property Insurance" },
+  { icon: "Bell", title: "Residence Bellboy Services" },
+  { icon: "Users", title: "General & Admin Support" },
+  { icon: "Wifi", title: "Residence Lounge WiFi" },
+  { icon: "Coffee", title: "Lobby Coffee Machine" },
+  { icon: "UserCheck", title: "Clubhouse/Lounge Staff" },
 ]
 
-export function CoreServices() {
+interface CoreServicesProps {
+  tagline?: string
+  heading?: string
+  description?: string
+  services?: { icon: string; title: string }[]
+}
+
+export function CoreServices({
+  tagline = "Included With Every Home",
+  heading = "Core Services",
+  description = "Treppan Living Privé is fully serviced, with everyday operations handled for you. Shared areas are cleaned and maintained regularly, utilities are covered in common spaces, and on-site support keeps things running smoothly.",
+  services: servicesProp,
+}: CoreServicesProps) {
   const [isVisible, setIsVisible] = useState(false)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -68,22 +85,22 @@ export function CoreServices() {
           <div className={`text-center mb-12 md:mb-16 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
             <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DAAA97]/10 border border-[#DAAA97]/25 mb-6">
               <div className="w-1.5 h-1.5 rounded-full bg-[#DAAA97] animate-pulse" />
-              <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">Included With Every Home</span>
+              <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">{tagline}</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#334058] leading-tight mb-4">
-              Core Services
+              {heading}
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#DAAA97] to-transparent mx-auto mb-6" />
             <p className="max-w-2xl mx-auto text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed">
-              Treppan Living Privé is fully serviced, with everyday operations handled for you. Shared areas are cleaned and maintained regularly, utilities are covered in common spaces, and on-site support keeps things running smoothly.
+              {description}
             </p>
           </div>
 
           {/* Services - Unique Accordion Style */}
           <div className={`max-w-4xl mx-auto transition-all duration-1000 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              {coreServices.map((service, index) => {
-                const IconComponent = service.icon
+              {(servicesProp ?? defaultCoreServices).map((service, index) => {
+                const IconComponent = iconMap[service.icon] || Shield
                 const isHovered = hoveredIndex === index
                 
                 return (

@@ -4,7 +4,13 @@ import { Plus, Sparkles } from "lucide-react"
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 
-export function Amenities() {
+interface AmenitiesProps {
+  tagline?: string;
+  heading?: string;
+  amenities?: { name: string; icon?: string }[];
+}
+
+export function Amenities({ tagline, heading, amenities: amenitiesProp }: AmenitiesProps) {
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLDivElement>(null)
 
@@ -25,7 +31,7 @@ export function Amenities() {
     return () => observer.disconnect()
   }, [])
 
-  const amenitiesList = [
+  const defaultAmenitiesList = [
     "Infinity Pool",
     "Gym",
     "Outdoor Calisthenics",
@@ -41,6 +47,10 @@ export function Amenities() {
     "Swimming Pool",
     "Kids Pool",
   ]
+
+  // Normalize to { name, icon? } objects
+  const amenitiesData: { name: string; icon?: string }[] = amenitiesProp ??
+    defaultAmenitiesList.map(name => ({ name }))
 
   // Helper to map amenity name to icon file name
   function getAmenityIcon(amenity: string): string {
@@ -93,7 +103,7 @@ export function Amenities() {
           <div className="inline-flex items-center gap-1 sm:gap-2 px-3 sm:px-6 py-1.5 sm:py-3 rounded-[4px] bg-[#DAAA97]/10 border border-[#DAAA97]/20 mb-4 sm:mb-6">
             <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-[#DAAA97]" />
             <p className="text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#DAAA97] font-bold">
-              Features & Amenities
+              {tagline || "Features & Amenities"}
             </p>
           </div>
         </div>
@@ -102,12 +112,12 @@ export function Amenities() {
           <h2
             className={`text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px] font-bold text-center mb-20 leading-tight transition-all duration-1000 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
           >
-            <span className="text-white">A Lifestyle Enriched by Exceptional Amenities</span>
+            <span className="text-white">{heading || "A Lifestyle Enriched by Exceptional Amenities"}</span>
           </h2>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {/* Existing Amenities Loop */}
-            {amenitiesList.map((amenity, index) => (
+            {amenitiesData.map((amenity, index) => (
               <div
                 key={index}
                 className={`group relative p-6 rounded-[4px] glass-effect hover:bg-white/10 border border-white/10 hover:border-[#DAAA97]/50 cursor-pointer transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-[#DAAA97]/20 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -118,15 +128,15 @@ export function Amenities() {
                 <div className="relative flex items-center gap-4">
                   <div className="p-2 rounded-[4px] bg-[#DAAA97]/10 group-hover:bg-[#DAAA97]/20 transition-colors duration-300 flex items-center justify-center">
                     <Image
-                      src={`/aminities/${getAmenityIcon(amenity)}`}
-                      alt={amenity + " icon"}
+                      src={amenity.icon || `/aminities/${getAmenityIcon(amenity.name)}`}
+                      alt={amenity.name + " icon"}
                       width={28}
                       height={28}
                       className="group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>
                   <span className="text-white/90 group-hover:text-white font-medium transition-colors duration-300">
-                    {amenity}
+                    {amenity.name}
                   </span>
                 </div>
               </div>
@@ -135,7 +145,7 @@ export function Amenities() {
             {/* --- NEW: "& Many More" Card --- */}
             <div
               className={`group relative p-6 rounded-[4px] glass-effect hover:bg-white/10 border border-white/10 hover:border-[#DAAA97]/50 cursor-pointer transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-[#DAAA97]/20 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-              style={{ transitionDelay: `${200 + amenitiesList.length * 50}ms` }}
+              style={{ transitionDelay: `${200 + amenitiesData.length * 50}ms` }}
             >
               <div className="absolute inset-0 bg-linear-to-br from-[#DAAA97]/0 to-[#DAAA97]/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative flex items-center gap-4">

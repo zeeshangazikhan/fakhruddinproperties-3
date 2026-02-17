@@ -1,0 +1,43 @@
+{
+  "kind": "singleType",
+  "collectionName": "treppan_tower_pages",
+  "info": {
+    "singularName": "treppan-tower-page",
+    "pluralName": "treppan-tower-pages",
+    "displayName": "Treppan Tower Page",
+    "description": "CMS page content for /treppan-tower"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "pageTitle": { "type": "string", "required": true, "default": "Treppan Tower Page" },
+    "hero": { "type": "component", "repeatable": false, "component": "shared.tower-hero-content", "required": true },
+    "overview": { "type": "component", "repeatable": false, "component": "shared.tower-overview-content", "required": true },
+    "visualTourHeading": { "type": "string", "default": "Explore Treppan Tower" },
+    "exteriorImages": { "type": "component", "repeatable": true, "component": "shared.gallery-image" },
+    "interiorImages": { "type": "component", "repeatable": true, "component": "shared.gallery-image" },
+    "amenitiesImages": { "type": "component", "repeatable": true, "component": "shared.gallery-image" },
+    "ctaBadge": { "type": "string", "default": "UAE's First Longevity Living Community" },
+    "ctaHeading": { "type": "string" },
+    "ctaDescription1": { "type": "text" },
+    "ctaDescription2": { "type": "text" },
+    "amenitiesTagline": { "type": "string", "default": "Features & Amenities" },
+    "amenitiesHeading": { "type": "string", "default": "A Lifestyle Enriched by Exceptional Amenities" },
+    "amenities": { "type": "component", "repeatable": true, "component": "shared.amenity-item" },
+    "floorPlansHeading": { "type": "string", "default": "Discover the Floor Plans" },
+    "floorPlansDescription": { "type": "text" },
+    "floorPlanTabs": { "type": "component", "repeatable": true, "component": "shared.floor-plan-tab" },
+    "locationTagline": { "type": "string", "default": "Location" },
+    "locationHeading": { "type": "string" },
+    "locationSubheading": { "type": "text" },
+    "locationMapEmbed": { "type": "text" },
+    "locationDirectionUrl": { "type": "string" },
+    "locationItems": { "type": "component", "repeatable": true, "component": "shared.location-item" },
+    "locationStats": { "type": "component", "repeatable": true, "component": "shared.stat-item" },
+    "contactBgImage": { "type": "string", "default": "/modern-luxury-apartment-building-exterior-at-night.jpg" },
+    "contactBgImageFile": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "stickyFooterItems": { "type": "component", "repeatable": true, "component": "shared.sticky-footer-item" },
+    "whatsappUrl": { "type": "string", "default": "https://wa.me/9718005253" },
+    "phoneUrl": { "type": "string", "default": "tel:+9718005253" }
+  }
+}

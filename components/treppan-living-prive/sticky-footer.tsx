@@ -8,11 +8,22 @@ import { RegisterInterestModal } from './form-modals/register-interest-modal';
 import { usePathname } from 'next/navigation';
 import { Modal } from './form-modals/common-form-modal';
 
-export default function StickyFooter() {
+interface StickyFooterProps {
+  label1?: string;
+  label2?: string;
+  label3?: string;
+  whatsappUrl?: string;
+  phoneUrl?: string;
+}
+
+export default function StickyFooter({ label1, label2, label3, whatsappUrl, phoneUrl }: StickyFooterProps) {
   const pathname = usePathname();
 
   // Always show the sticky footer, even at the top (hero section)
   const showFooter = true;
+
+  const waUrl = whatsappUrl || "https://wa.me/9718005253";
+  const callUrl = phoneUrl || "tel:+9718005253";
 
   return (
     <footer
@@ -26,7 +37,7 @@ export default function StickyFooter() {
           className="flex flex-col items-center gap-3 md:gap-4 bg-[#18294a] px-1.5 py-2 md:px-2 md:py-4 rounded-l-2xl shadow-lg"
         >
           <a
-            href="https://wa.me/9718005253"
+            href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 mb-1"
@@ -35,7 +46,7 @@ export default function StickyFooter() {
             <FaWhatsapp size={26} className="text-[#eac2b1] md:text-[30px]" />
           </a>
           <a
-            href="tel:+9718005253"
+            href={callUrl}
             className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 mb-1"
             aria-label="Call us"
           >
@@ -56,16 +67,16 @@ export default function StickyFooter() {
               />
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="text-base sticky-footer-text"> <b>1, 2 & 4 BR </b> Wellness </span>
-              <span className="font-normal text-base sticky-footer-text">Residences</span>
+              <span className="text-base sticky-footer-text"> {label1 || <><b>1, 2 & 4 BR </b> Wellness</>} </span>
+              <span className="font-normal text-base sticky-footer-text">{!label1 && "Residences"}</span>
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="font-normal text-base sticky-footer-text">Smart Home</span>
-              <span className="font-bold text-base sticky-footer-text">Technology Enabled</span>
+              <span className="font-normal text-base sticky-footer-text">{label2 || "Smart Home"}</span>
+              <span className="font-bold text-base sticky-footer-text">{!label2 && "Technology Enabled"}</span>
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="font-bold text-base sticky-footer-text"><b>Resort Living</b></span>
-              <span className="font-normal text-base sticky-footer-text">Lifestyle Experience</span>
+              <span className="font-bold text-base sticky-footer-text">{label3 || <b>Resort Living</b>}</span>
+              <span className="font-normal text-base sticky-footer-text">{!label3 && "Lifestyle Experience"}</span>
             </div>
           </div>
           {/* <RegisterInterestModal>

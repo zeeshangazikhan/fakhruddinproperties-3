@@ -6,7 +6,17 @@ import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 
-export function VisualTour() {
+interface VisualTourProps {
+  heading?: string
+  exteriorImages?: { src: string; alt: string }[]
+  interiorImages?: { src: string; alt: string }[]
+}
+
+export function VisualTour({
+  heading: headingProp,
+  exteriorImages: exteriorProp,
+  interiorImages: interiorProp,
+}: VisualTourProps) {
   const [activeTab, setActiveTab] = useState<"exterior" | "interior">("exterior")
   const [isVisible, setIsVisible] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -33,7 +43,7 @@ export function VisualTour() {
     setCurrentIndex(0)
   }, [activeTab])
 
-  const exteriorImages = [
+  const exteriorImages = exteriorProp ?? [
     { src: "/treppan-living-prive-images/exterior/AquaGym.webp", alt: "Exterior - Aqua Gym" },
     { src: "/treppan-living-prive-images/exterior/Balcony02.webp", alt: "Exterior - Balcony" },
     { src: "/treppan-living-prive-images/exterior/BalconyDusk02.webp", alt: "Exterior - Balcony Dusk" },
@@ -63,7 +73,7 @@ export function VisualTour() {
     { src: "/treppan-living-prive-images/exterior/RoofTop-Pool03.webp", alt: "Exterior - Rooftop Pool 03" },
   ]
 
-  const interiorImages = [
+  const interiorImages = interiorProp ?? [
     { src: "/Treppan-Tower-interior-1.webp", alt: "Interior - 2 BR -Living Room" },
     { src: "/Treppan-Tower-interior-2.webp", alt: "Interior - 3 BR - Bathroom" },
     { src: "/Treppan-Tower-interior-3.webp", alt: "Interior - 2BR - Bedroom" },
@@ -112,7 +122,7 @@ export function VisualTour() {
             <span className="text-xs sm:text-sm font-semibold text-[#DAAA97] uppercase tracking-widest">Visual Tour</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#334058] mb-4 leading-tight">
-            Explore Treppan Living Prive
+            {headingProp ?? "Explore Treppan Living Prive"}
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#DAAA97] to-transparent mx-auto" />
         </div>
