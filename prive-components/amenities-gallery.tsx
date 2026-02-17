@@ -26,6 +26,7 @@ const amenitiesImages = [
 export function AmenitiesGallery() {
   const [isVisible, setIsVisible] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [displayIndex, setDisplayIndex] = useState(0) // For text display with delay
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
@@ -61,22 +62,42 @@ export function AmenitiesGallery() {
   const handleNext = useCallback(() => {
     if (isTransitioning) return
     setIsTransitioning(true)
-    setCurrentIndex((prev) => (prev + 1) % amenitiesImages.length)
+    const nextIndex = (currentIndex + 1) % amenitiesImages.length
+    // Update image immediately
+    setCurrentIndex(nextIndex)
+    // Update text after exit animation completes (350ms)
+    setTimeout(() => {
+      setDisplayIndex(nextIndex)
+    }, 350)
+    // End transition after full animation (700ms)
     setTimeout(() => setIsTransitioning(false), 700)
-  }, [isTransitioning])
+  }, [isTransitioning, currentIndex])
 
   const handlePrev = useCallback(() => {
     if (isTransitioning) return
     setIsTransitioning(true)
-    setCurrentIndex((prev) => (prev - 1 + amenitiesImages.length) % amenitiesImages.length)
+    const prevIndex = (currentIndex - 1 + amenitiesImages.length) % amenitiesImages.length
+    // Update image immediately
+    setCurrentIndex(prevIndex)
+    // Update text after exit animation completes (350ms)
+    setTimeout(() => {
+      setDisplayIndex(prevIndex)
+    }, 350)
+    // End transition after full animation (700ms)
     setTimeout(() => setIsTransitioning(false), 700)
-  }, [isTransitioning])
+  }, [isTransitioning, currentIndex])
 
   const goToSlide = (index: number) => {
     if (isTransitioning || index === currentIndex) return
     setIsAutoPlaying(false)
     setIsTransitioning(true)
+    // Update image immediately
     setCurrentIndex(index)
+    // Update text after exit animation completes (350ms)
+    setTimeout(() => {
+      setDisplayIndex(index)
+    }, 350)
+    // End transition after full animation (700ms)
     setTimeout(() => setIsTransitioning(false), 700)
   }
 
@@ -89,6 +110,7 @@ export function AmenitiesGallery() {
   const prevLightbox = () => setLightboxIndex((prev) => (prev - 1 + amenitiesImages.length) % amenitiesImages.length)
 
   const currentImage = amenitiesImages[currentIndex]
+  const displayImage = amenitiesImages[displayIndex] // For text display
 
   return (
     <section
@@ -168,7 +190,7 @@ export function AmenitiesGallery() {
                       }}
                     >
                       <span className="px-3 py-1 bg-[#DAAA97] text-black text-[10px] sm:text-xs font-bold uppercase tracking-wide rounded-sm">
-                        {currentImage.subtitle}
+                        {displayImage.subtitle}
                       </span>
                     </div>
                     
@@ -180,7 +202,7 @@ export function AmenitiesGallery() {
                         transform: isTransitioning ? 'translateY(30px)' : 'translateY(0)'
                       }}
                     >
-                      {currentImage.title}
+                      {displayImage.title}
                     </h3>
                     
                     {/* Description */}
@@ -191,7 +213,7 @@ export function AmenitiesGallery() {
                         transform: isTransitioning ? 'translateY(30px)' : 'translateY(0)'
                       }}
                     >
-                      {currentImage.description}
+                      {displayImage.description}
                     </p>
                   </div>
                   
@@ -259,9 +281,9 @@ export function AmenitiesGallery() {
                   
                   {/* Current Item Info */}
                   <div className="mb-4">
-                    <p className="text-xs text-[#DAAA97] uppercase tracking-wider mb-1">{currentImage.subtitle}</p>
-                    <h4 className="text-xl sm:text-2xl font-bold text-white mb-2">{currentImage.title}</h4>
-                    <p className="text-white/60 text-sm leading-relaxed line-clamp-2">{currentImage.description}</p>
+                    <p className="text-xs text-[#DAAA97] uppercase tracking-wider mb-1 transition-opacity duration-300" style={{ opacity: isTransitioning ? 0 : 1 }}>{displayImage.subtitle}</p>
+                    <h4 className="text-xl sm:text-2xl font-bold text-white mb-2 transition-opacity duration-300" style={{ opacity: isTransitioning ? 0 : 1 }}>{displayImage.title}</h4>
+                    <p className="text-white/60 text-sm leading-relaxed line-clamp-2 transition-opacity duration-300" style={{ opacity: isTransitioning ? 0 : 1 }}>{displayImage.description}</p>
                   </div>
                 </div>
                 
