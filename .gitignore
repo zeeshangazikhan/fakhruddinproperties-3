@@ -48,6 +48,8 @@ parcel-cache/
 tmp/
 temp/
 
+# Strapi CMS - kept in separate repository
+strapi-cms/
 # Vercel / Netlify / other deploy
 .vercel/
 .vercel_build_output/
