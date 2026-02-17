@@ -1,8 +1,0 @@
-{
-  "collectionName": "components_shared_sticky_footer_items",
-  "info": { "displayName": "Sticky Footer Item", "icon": "apps", "description": "Sticky footer item with 2 text parts" },
-  "attributes": {
-    "line1": { "type": "string", "required": true },
-    "line2": { "type": "string", "required": true }
-  }
-}

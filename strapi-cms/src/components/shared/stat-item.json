@@ -1,8 +1,0 @@
-{
-  "collectionName": "components_shared_stat_items",
-  "info": { "displayName": "Stat Item", "icon": "hashtag", "description": "Stat with value and label" },
-  "attributes": {
-    "label": { "type": "string", "required": true },
-    "value": { "type": "string", "required": true }
-  }
-}

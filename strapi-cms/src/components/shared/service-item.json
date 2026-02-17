@@ -1,9 +1,0 @@
-{
-  "collectionName": "components_shared_service_items",
-  "info": { "displayName": "Service Item", "icon": "star", "description": "Service with icon name and title" },
-  "attributes": {
-    "title": { "type": "string", "required": true },
-    "icon": { "type": "string", "required": true },
-    "description": { "type": "string" }
-  }
-}
